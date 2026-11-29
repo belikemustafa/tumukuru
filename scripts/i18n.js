@@ -118,7 +118,18 @@
       utilCampuses: 'Campuses & Theatres',
       footerNote:
         'Built for effortless mobile & offline PWA browsing · Live weather via Open-Meteo · Automated news wire via GitHub Actions.',
-      offlineNotice: 'Offline mode — showing cached Tumakuru guide & latest saved weather.'
+      offlineNotice: 'Offline mode — showing cached Tumakuru guide & latest saved weather.',
+      expandForecast: '18-hr, 7-day & detailed stats',
+      collapseForecast: 'Hide detailed forecast',
+      expandDetails: 'Expand',
+      collapseDetails: 'Collapse',
+      showLess: 'Show less',
+      talukMore: 'Description & notable places',
+      talukLess: 'Hide taluk details',
+      commuteSummary: 'Trains · NH-48 Traffic · KSRTC',
+      eventsSummary: '6 seasonal highlights',
+      trailsSummary: '4 multi-stop Google Maps loops',
+      desksSummary: '7 Kannada & English portals'
     },
 
     kn: {
@@ -233,7 +244,18 @@
       utilCampuses: 'ಶಿಕ್ಷಣ ಸಂಸ್ಥೆಗಳು ಮತ್ತು ಸಿನಿಮಾ',
       footerNote:
         'ಮೊಬೈಲ್ ಮತ್ತು ಆಫ್‌ಲೈನ್ PWA ಗಾಗಿ ನಿರ್ಮಿಸಲಾಗಿದೆ · Open-Meteo ನೇರ ಹವಾಮಾನ · GitHub Actions ಸ್ವಯಂಚಾಲಿತ ಸುದ್ದಿ.',
-      offlineNotice: 'ಆಫ್‌ಲೈನ್ ಮೋಡ್ — ಉಳಿಸಿದ ತುಮಕೂರು ಮಾರ್ಗದರ್ಶಿ ಮತ್ತು ಹವಾಮಾನ ತೋರಿಸಲಾಗುತ್ತಿದೆ.'
+      offlineNotice: 'ಆಫ್‌ಲೈನ್ ಮೋಡ್ — ಉಳಿಸಿದ ತುಮಕೂರು ಮಾರ್ಗದರ್ಶಿ ಮತ್ತು ಹವಾಮಾನ ತೋರಿಸಲಾಗುತ್ತಿದೆ.',
+      expandForecast: '18-ಗಂಟೆ, 7-ದಿನ ಮತ್ತು ವಿವರವಾದ ಹವಾಮಾನ',
+      collapseForecast: 'ವಿವರ ಮುಚ್ಚಿ',
+      expandDetails: 'ತೆರೆಯಿರಿ',
+      collapseDetails: 'ಮುಚ್ಚಿ',
+      showLess: 'ಕಡಿಮೆ ತೋರಿಸಿ',
+      talukMore: 'ವಿವರ ಮತ್ತು ಪ್ರಮುಖ ಸ್ಥಳಗಳು',
+      talukLess: 'ತಾಲೂಕು ವಿವರ ಮುಚ್ಚಿ',
+      commuteSummary: 'ರೈಲು · NH-48 ಟ್ರಾಫಿಕ್ · KSRTC',
+      eventsSummary: '6 ಋತುಮಾನದ ವಿಶೇಷತೆಗಳು',
+      trailsSummary: '4 ಗೂಗಲ್ ಮ್ಯಾಪ್ಸ್ ಪ್ರವಾಸ ಮಾರ್ಗಗಳು',
+      desksSummary: '7 ಕನ್ನಡ ಮತ್ತು ಇಂಗ್ಲಿಷ್ ಸುದ್ದಿ ತಾಣಗಳು'
     }
   };
 

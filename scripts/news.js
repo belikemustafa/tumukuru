@@ -1,15 +1,24 @@
 /* ==========================================================================
-   TUMAKURU — Live Breaking News Wire & Instagram Local Pulse
+   TUMAKURU — Compact & Extendable Breaking News Wire & Instagram Local Pulse
    Loads GitHub Actions static feed (data/live-news.json) first for zero-CORS
-   reliability, with bilingual EN/KN filtering & live RSS refresh fallback.
+   reliability, with bilingual EN/KN filtering & Show More/Less toggles.
    ========================================================================== */
 
 (function () {
+  const NEWS_COMPACT_COUNT = 3;
+  const INSTA_COMPACT_COUNT = 3;
+
   let stories = [...window.TUMAKURU_DATA.fallbackNews].map((s) => ({ ...s, lang: s.lang || 'en' }));
   let activeLangFilter = 'all'; // 'all' | 'en' | 'kn'
+  let newsExpanded = false;
+  let instaExpanded = false;
   let wireSourceLabel = 'Scheduled & Featured Wire';
   let tickerIdx = 0;
   let tickerTimer = null;
+
+  function isKn() {
+    return window.TUMAKURU_I18N && window.TUMAKURU_I18N.getLang() === 'kn';
+  }
 
   function escapeHtml(str) {
     return String(str || '')
@@ -68,13 +77,18 @@
   function renderNewsList() {
     const listEl = document.getElementById('news-wire-list');
     const statusEl = document.getElementById('news-wire-status');
+    const moreWrap = document.getElementById('news-more-wrap');
+    const moreBtn = document.getElementById('news-more-btn');
     if (!listEl) return;
 
     if (statusEl) {
       statusEl.innerHTML = `<span class="ticker-dot"></span> ${escapeHtml(wireSourceLabel)}`;
     }
 
-    const visible = getFilteredStories().slice(0, 8);
+    const pool = getFilteredStories().slice(0, 10);
+    const limit = newsExpanded ? pool.length : NEWS_COMPACT_COUNT;
+    const visible = pool.slice(0, limit);
+
     listEl.innerHTML = visible
       .map(
         (item) => `
@@ -91,26 +105,34 @@
       `
       )
       .join('');
+
+    if (moreWrap && moreBtn) {
+      if (pool.length <= NEWS_COMPACT_COUNT) {
+        moreWrap.hidden = true;
+      } else {
+        moreWrap.hidden = false;
+        moreBtn.textContent = newsExpanded
+          ? isKn()
+            ? 'ಕಡಿಮೆ ಸುದ್ದಿ ತೋರಿಸಿ ↑'
+            : 'Show fewer headlines ↑'
+          : isKn()
+            ? `ಎಲ್ಲಾ ${pool.length} ಸುದ್ದಿಗಳನ್ನು ನೋಡಿ ↓`
+            : `Show all ${pool.length} headlines ↓`;
+      }
+    }
   }
 
-  function renderPortalsAndInstagram() {
-    const portalBar = document.getElementById('news-portals-bar');
-    if (portalBar) {
-      portalBar.innerHTML = window.TUMAKURU_DATA.newsPortals
-        .map(
-          (p) => `
-          <a class="portal-link" href="${escapeHtml(p.url)}" target="_blank" rel="noopener noreferrer">
-            <span>${escapeHtml(p.name)}</span>
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
-          </a>
-        `
-        )
-        .join('');
-    }
-
+  function renderInstagram() {
     const instaList = document.getElementById('insta-pages-list');
+    const instaTags = document.getElementById('insta-tags-list');
+    const tagsRegion = document.getElementById('insta-tags-region');
+    const moreBtn = document.getElementById('insta-more-btn');
+
+    const allPages = window.TUMAKURU_DATA.instagramPages;
+    const visiblePages = instaExpanded ? allPages : allPages.slice(0, INSTA_COMPACT_COUNT);
+
     if (instaList) {
-      instaList.innerHTML = window.TUMAKURU_DATA.instagramPages
+      instaList.innerHTML = visiblePages
         .map(
           (page) => `
           <a class="insta-card" href="${escapeHtml(page.url)}" target="_blank" rel="noopener noreferrer">
@@ -128,13 +150,42 @@
         .join('');
     }
 
-    const instaTags = document.getElementById('insta-tags-list');
     if (instaTags) {
       instaTags.innerHTML = window.TUMAKURU_DATA.instagramTags
         .map(
           (tag) => `
           <a class="portal-link" href="${escapeHtml(tag.url)}" target="_blank" rel="noopener noreferrer">
             ${escapeHtml(tag.label)}
+          </a>
+        `
+        )
+        .join('');
+    }
+
+    if (tagsRegion) {
+      tagsRegion.classList.toggle('is-open', instaExpanded);
+    }
+
+    if (moreBtn) {
+      moreBtn.textContent = instaExpanded
+        ? isKn()
+          ? 'ಕಡಿಮೆ ತೋರಿಸಿ ↑'
+          : 'Show less ↑'
+        : isKn()
+          ? `ಎಲ್ಲಾ ${allPages.length} ಪುಟಗಳು & ಹ್ಯಾಶ್‌ಟ್ಯಾಗ್ ↓`
+          : `Show all ${allPages.length} pages & hashtags ↓`;
+    }
+  }
+
+  function renderPortals() {
+    const portalBar = document.getElementById('news-portals-bar');
+    if (portalBar) {
+      portalBar.innerHTML = window.TUMAKURU_DATA.newsPortals
+        .map(
+          (p) => `
+          <a class="portal-link" href="${escapeHtml(p.url)}" target="_blank" rel="noopener noreferrer">
+            <span>${escapeHtml(p.name)}</span>
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
           </a>
         `
         )
@@ -218,12 +269,14 @@
 
   function initNews() {
     renderNewsList();
-    renderPortalsAndInstagram();
+    renderPortals();
+    renderInstagram();
     startTicker();
 
     document.querySelectorAll('[data-news-lang]').forEach((btn) => {
       btn.addEventListener('click', () => {
         activeLangFilter = btn.dataset.newsLang;
+        newsExpanded = false;
         document.querySelectorAll('[data-news-lang]').forEach((b) =>
           b.classList.toggle('is-active', b.dataset.newsLang === activeLangFilter)
         );
@@ -231,6 +284,16 @@
         renderNewsList();
         updateTicker();
       });
+    });
+
+    document.getElementById('news-more-btn')?.addEventListener('click', () => {
+      newsExpanded = !newsExpanded;
+      renderNewsList();
+    });
+
+    document.getElementById('insta-more-btn')?.addEventListener('click', () => {
+      instaExpanded = !instaExpanded;
+      renderInstagram();
     });
 
     document.getElementById('ticker-prev')?.addEventListener('click', () => {
@@ -250,6 +313,11 @@
     document.getElementById('news-refresh-btn')?.addEventListener('click', async () => {
       await loadScheduledStaticFeed();
       await fetchLiveRssBridge();
+    });
+
+    window.addEventListener('tumakuru:langchange', () => {
+      renderNewsList();
+      renderInstagram();
     });
 
     loadScheduledStaticFeed();

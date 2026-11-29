@@ -3,8 +3,8 @@
    Caches app shell + last fetched Open-Meteo weather & live news JSON
    ========================================================================== */
 
-const SHELL_CACHE = 'tumakuru-shell-v2';
-const DATA_CACHE = 'tumakuru-data-v2';
+const SHELL_CACHE = 'tumakuru-shell-v3';
+const DATA_CACHE = 'tumakuru-data-v3';
 
 const SHELL_ASSETS = [
   './',

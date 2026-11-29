@@ -1,12 +1,23 @@
 /* ==========================================================================
    TUMAKURU — Main Application Controller
-   Happenings, Commute, Calendar, Explore, Weekend Trails,
-   Utilities Drawer, Offline PWA Service Worker, IST Clock & Scrollspy
+   Phone-First Compact & Extendable Sections, Commute, Calendar,
+   Explore, Weekend Trails, Utilities Drawer, Offline PWA & Scrollspy
    ========================================================================== */
 
 (function () {
+  const PULSE_COMPACT_COUNT = 2;
+  const PLACES_COMPACT_COUNT = 4;
+
   let activeCategory = 'all';
   let searchQuery = '';
+  let pulseExpanded = false;
+  let placesExpanded = false;
+  let weatherExpanded = window.innerWidth >= 960;
+  let talukExpanded = window.innerWidth >= 960;
+
+  function isKn() {
+    return window.TUMAKURU_I18N && window.TUMAKURU_I18N.getLang() === 'kn';
+  }
 
   function t(key, fallback) {
     return window.TUMAKURU_I18N ? window.TUMAKURU_I18N.t(key) : fallback;
@@ -14,9 +25,14 @@
 
   function renderHappenings() {
     const grid = document.getElementById('pulse-grid');
+    const moreBtn = document.getElementById('pulse-more-btn');
     if (!grid) return;
 
-    grid.innerHTML = window.TUMAKURU_DATA.happenings
+    const all = window.TUMAKURU_DATA.happenings;
+    const defaultCount = window.innerWidth >= 960 ? 3 : PULSE_COMPACT_COUNT;
+    const visible = pulseExpanded ? all : all.slice(0, defaultCount);
+
+    grid.innerHTML = visible
       .map(
         (h) => `
         <article class="pulse-card">
@@ -25,8 +41,8 @@
               <span class="pulse-tag">${h.tag}</span>
               <span>${h.date}</span>
             </div>
-            <h3 style="margin-top:8px">${h.title}</h3>
-            <p style="margin-top:6px">${h.summary}</p>
+            <h3 style="margin-top:6px">${h.title}</h3>
+            <p style="margin-top:4px">${h.summary}</p>
           </div>
           <div class="pulse-footer">
             <span>${h.location}</span>
@@ -39,6 +55,16 @@
       `
       )
       .join('');
+
+    if (moreBtn) {
+      moreBtn.textContent = pulseExpanded
+        ? isKn()
+          ? 'ಕಡಿಮೆ ತೋರಿಸಿ ↑'
+          : 'Show fewer updates ↑'
+        : isKn()
+          ? `ಎಲ್ಲಾ ${all.length} ಅಪ್‌ಡೇಟ್‌ಗಳನ್ನು ನೋಡಿ ↓`
+          : `Show all ${all.length} updates ↓`;
+    }
   }
 
   function renderCommute() {
@@ -137,6 +163,8 @@
 
   function renderPlaces() {
     const grid = document.getElementById('places-grid');
+    const moreWrap = document.getElementById('places-more-wrap');
+    const moreBtn = document.getElementById('places-more-btn');
     if (!grid) return;
 
     const dirLabel = t('directions', 'Directions');
@@ -160,10 +188,15 @@
           No Tumakuru spots matched “${searchQuery}”. Try searching for <strong>Thatte Idli</strong>, <strong>MG Road</strong>, <strong>SS Puram</strong>, or <strong>Hills</strong>.
         </div>
       `;
+      if (moreWrap) moreWrap.hidden = true;
       return;
     }
 
-    grid.innerHTML = filtered
+    const defaultCount = window.innerWidth >= 960 ? 6 : PLACES_COMPACT_COUNT;
+    const shouldShowAll = placesExpanded || q.length > 0;
+    const visible = shouldShowAll ? filtered : filtered.slice(0, defaultCount);
+
+    grid.innerHTML = visible
       .map((p) => {
         const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(p.mapsQuery)}`;
         return `
@@ -174,8 +207,8 @@
                 <span class="place-area">${p.area}</span>
               </div>
               <h3 class="place-name">${p.name}</h3>
-              <div class="place-signature" style="margin-top:4px">${p.signature}</div>
-              <p class="place-desc" style="margin-top:8px">${p.description}</p>
+              <div class="place-signature" style="margin-top:3px">${p.signature}</div>
+              <p class="place-desc" style="margin-top:6px">${p.description}</p>
             </div>
             <div class="place-foot">
               <span>${p.hours}</span>
@@ -188,6 +221,87 @@
         `;
       })
       .join('');
+
+    if (moreWrap && moreBtn) {
+      if (filtered.length <= defaultCount || q.length > 0) {
+        moreWrap.hidden = true;
+      } else {
+        moreWrap.hidden = false;
+        moreBtn.textContent = placesExpanded
+          ? isKn()
+            ? 'ಕಡಿಮೆ ಸ್ಥಳ ತೋರಿಸಿ ↑'
+            : 'Show fewer spots ↑'
+          : isKn()
+            ? `ಎಲ್ಲಾ ${filtered.length} ಸ್ಥಳಗಳನ್ನು ನೋಡಿ ↓`
+            : `Show all ${filtered.length} spots ↓`;
+      }
+    }
+  }
+
+  function syncWeatherExpandUi() {
+    const btn = document.getElementById('weather-expand-btn');
+    const label = document.getElementById('weather-expand-label');
+    document.querySelectorAll('[data-collapsible-group="weather-full"]').forEach((el) => {
+      el.classList.toggle('is-open', weatherExpanded);
+    });
+    if (btn) btn.setAttribute('aria-expanded', String(weatherExpanded));
+    if (label) {
+      label.textContent = weatherExpanded
+        ? t('collapseForecast', 'Hide detailed forecast')
+        : t('expandForecast', '18-hr, 7-day & detailed stats');
+    }
+  }
+
+  function syncTalukExpandUi() {
+    const btn = document.getElementById('taluk-expand-btn');
+    const label = document.getElementById('taluk-expand-label');
+    const region = document.getElementById('taluk-details-region');
+    if (region) region.classList.toggle('is-open', talukExpanded);
+    if (btn) btn.setAttribute('aria-expanded', String(talukExpanded));
+    if (label) {
+      label.textContent = talukExpanded
+        ? t('talukLess', 'Hide taluk details')
+        : t('talukMore', 'Description & notable places');
+    }
+  }
+
+  function initExpandables() {
+    // Generic accordion boxes (Commute, Calendar, Weekend Trails, News Desks)
+    document.querySelectorAll('[data-accordion]').forEach((box) => {
+      const trigger = box.querySelector('.accordion-trigger');
+      if (!trigger) return;
+      trigger.addEventListener('click', () => {
+        const nextOpen = !box.classList.contains('is-open');
+        box.classList.toggle('is-open', nextOpen);
+        trigger.setAttribute('aria-expanded', String(nextOpen));
+      });
+    });
+
+    // Pulse "Show all / less"
+    document.getElementById('pulse-more-btn')?.addEventListener('click', () => {
+      pulseExpanded = !pulseExpanded;
+      renderHappenings();
+    });
+
+    // Explore "Show all / less"
+    document.getElementById('places-more-btn')?.addEventListener('click', () => {
+      placesExpanded = !placesExpanded;
+      renderPlaces();
+    });
+
+    // Weather compact/extended toggle
+    syncWeatherExpandUi();
+    document.getElementById('weather-expand-btn')?.addEventListener('click', () => {
+      weatherExpanded = !weatherExpanded;
+      syncWeatherExpandUi();
+    });
+
+    // Taluk inspector compact/extended toggle
+    syncTalukExpandUi();
+    document.getElementById('taluk-expand-btn')?.addEventListener('click', () => {
+      talukExpanded = !talukExpanded;
+      syncTalukExpandUi();
+    });
   }
 
   function renderUtilitiesDrawer() {
@@ -255,6 +369,7 @@
     document.querySelectorAll('[data-place-cat]').forEach((btn) => {
       btn.addEventListener('click', () => {
         activeCategory = btn.dataset.placeCat;
+        placesExpanded = false;
         document.querySelectorAll('[data-place-cat]').forEach((b) =>
           b.classList.toggle('is-active', b.dataset.placeCat === activeCategory)
         );
@@ -357,7 +472,7 @@
             }
           });
         },
-        { threshold: 0.08 }
+        { threshold: 0.05 }
       );
       reveals.forEach((el) => revObs.observe(el));
     } else {
@@ -402,12 +517,16 @@
     renderUtilitiesDrawer();
     initUtilitiesDrawer();
     initExploreControls();
+    initExpandables();
     initOfflineAndPwa();
     initScrollAndReveal();
 
     window.addEventListener('tumakuru:langchange', () => {
+      renderHappenings();
       renderPlaces();
       renderTrails();
+      syncWeatherExpandUi();
+      syncTalukExpandUi();
     });
   });
 })();

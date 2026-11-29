@@ -182,9 +182,16 @@
     document.getElementById('weather-cond-sub').textContent =
       `Feels like ${toUnit(c.apparent_temperature)}${unitSymbol()} · High ${toUnit(hi)}° / Low ${toUnit(lo)}°`;
 
-    // Detailed 6-metric grid
+    // Detailed 6-metric grid + compact mobile glance pills
     const uvVal = d.uv_index_max ? d.uv_index_max[0] : 6.0;
     const rainChance = d.precipitation_probability_max ? d.precipitation_probability_max[0] : 10;
+
+    const qHum = document.getElementById('quick-humidity');
+    const qAqi = document.getElementById('quick-aqi');
+    const qRain = document.getElementById('quick-rain');
+    if (qHum) qHum.textContent = `💧 ${Math.round(c.relative_humidity_2m)}%`;
+    if (qAqi) qAqi.textContent = `🍃 AQI ${Math.round(aqi.us_aqi)}`;
+    if (qRain) qRain.textContent = `☔ ${Math.round(rainChance)}%`;
 
     document.getElementById('stat-humidity').textContent = `${Math.round(c.relative_humidity_2m)}%`;
     document.getElementById('stat-humidity-note').textContent =

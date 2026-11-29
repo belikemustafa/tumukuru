@@ -2222,4 +2222,394 @@ body.is-kn .sub-section-title {
   }
 }
 
+/* ==========================================================================
+   Phone-First Compact & Extendable Sections (Smooth Progressive Disclosure)
+   ========================================================================== */
+
+.accordion-box {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+  margin-top: 14px;
+}
+
+.accordion-trigger {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 15px 18px;
+  text-align: left;
+  transition: background-color 0.2s var(--ease);
+}
+
+.accordion-trigger:hover {
+  background: var(--bg-subtle);
+}
+
+.accordion-title-group {
+  min-width: 0;
+}
+
+.accordion-kicker {
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: var(--accent);
+}
+
+.accordion-title {
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.25;
+  margin-top: 2px;
+}
+
+.accordion-summary {
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+  margin-top: 2px;
+}
+
+.accordion-chevron {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--bg-subtle);
+  color: var(--ink-secondary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: transform 0.28s var(--ease), background-color 0.2s var(--ease), color 0.2s var(--ease);
+}
+
+.accordion-box.is-open .accordion-chevron,
+.expand-bar-btn[aria-expanded="true"] .expand-chevron {
+  transform: rotate(180deg);
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.accordion-body {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.3s var(--ease);
+}
+
+.accordion-box.is-open > .accordion-body {
+  grid-template-rows: 1fr;
+}
+
+.accordion-inner {
+  overflow: hidden;
+}
+
+.accordion-content {
+  padding: 0 16px 16px;
+  border-top: 1px solid var(--border);
+  padding-top: 14px;
+}
+
+/* Inline quick-action bar for Commute even when collapsed */
+.commute-quick-bar {
+  display: flex;
+  gap: 8px;
+  padding: 0 16px 14px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.commute-quick-bar::-webkit-scrollbar {
+  display: none;
+}
+
+.commute-quick-bar .maps-pill {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+/* Smooth collapsible drawer inside Weather / Map Inspector / News Desks */
+.collapsible-region {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.3s var(--ease);
+}
+
+.collapsible-region.is-open {
+  grid-template-rows: 1fr;
+}
+
+.collapsible-inner {
+  overflow: hidden;
+}
+
+/* Full-width tactile expand/collapse bar inside cards */
+.expand-bar-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 13px 18px;
+  background: var(--bg-subtle);
+  border-top: 1px solid var(--border);
+  font-size: 0.83rem;
+  font-weight: 600;
+  color: var(--ink);
+  transition: background-color 0.2s var(--ease);
+}
+
+.expand-bar-btn:hover {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.expand-chevron {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  transition: transform 0.28s var(--ease);
+}
+
+/* "Show more / Show less" button below compact grids */
+.section-more-wrap {
+  margin-top: 12px;
+  display: flex;
+  justify-content: center;
+}
+
+.section-more-btn {
+  width: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 18px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-strong);
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--ink);
+  box-shadow: var(--shadow-sm);
+  transition: background-color 0.2s var(--ease), border-color 0.2s var(--ease), transform 0.15s var(--ease);
+}
+
+.section-more-btn:hover {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.section-more-btn:active {
+  transform: scale(0.985);
+}
+
+/* Compact weather quick pills shown even when full forecast is collapsed */
+.weather-quick-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.weather-quick-pill {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--ink-secondary);
+  background: var(--bg-subtle);
+  padding: 5px 11px;
+  border-radius: var(--radius-pill);
+}
+
+/* Mobile-First Tight Rhythm (< 680px) */
+@media (max-width: 679px) {
+  .hero {
+    padding: 12px 0 16px;
+  }
+
+  .hero-frame {
+    min-height: 278px;
+    border-radius: 20px;
+  }
+
+  .hero-top-meta {
+    top: 14px;
+    left: 16px;
+    right: 16px;
+    font-size: 0.7rem;
+  }
+
+  .hero-content {
+    padding: 54px 18px 18px;
+  }
+
+  .hero-eyebrow {
+    font-size: 0.7rem;
+    margin-bottom: 6px;
+  }
+
+  .hero h1 {
+    font-size: 2.35rem;
+    margin-bottom: 8px;
+  }
+
+  .hero-lead {
+    font-size: 0.86rem;
+    margin-bottom: 14px;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .hero-metrics {
+    gap: 12px 18px;
+    padding-top: 12px;
+  }
+
+  .hero-metric-value {
+    font-size: 0.88rem;
+  }
+
+  .section {
+    padding: 22px 0;
+  }
+
+  .section-head {
+    margin-bottom: 14px;
+    gap: 10px;
+  }
+
+  .section-title {
+    font-size: 1.75rem;
+  }
+
+  .section-sub {
+    font-size: 0.84rem;
+    margin-top: 4px;
+  }
+
+  .pulse-card,
+  .place-card {
+    padding: 14px 16px;
+    gap: 8px;
+  }
+
+  .pulse-card p,
+  .place-desc {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .weather-primary {
+    padding: 18px 16px;
+    gap: 14px;
+  }
+
+  .weather-big-temp {
+    font-size: 3.4rem;
+  }
+
+  .weather-hourly-wrap,
+  .weather-daily-wrap {
+    padding: 14px 16px;
+  }
+
+  .svg-map-stage {
+    padding: 8px;
+  }
+
+  .tumakuru-svg {
+    max-height: 280px;
+  }
+
+  .osm-frame-wrap {
+    height: 290px;
+  }
+
+  .taluk-inspector {
+    padding: 16px;
+    gap: 12px;
+  }
+
+  .taluk-name {
+    font-size: 1.65rem;
+  }
+
+  .taluk-facts {
+    padding: 10px 0;
+  }
+
+  /* Compact horizontal swipeable editorial banners on phone */
+  .editorial-feature-row {
+    display: flex;
+    gap: 10px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    margin-bottom: 14px;
+    scrollbar-width: none;
+  }
+
+  .editorial-feature-row::-webkit-scrollbar {
+    display: none;
+  }
+
+  .editorial-banner {
+    flex: 0 0 82%;
+    scroll-snap-align: start;
+    min-height: 132px;
+    padding: 14px 16px;
+    border-radius: 16px;
+  }
+
+  .editorial-banner h3 {
+    font-size: 1.28rem;
+  }
+
+  .editorial-banner p {
+    font-size: 0.78rem;
+    display: -webkit-box;
+    -webkit-line-clamp: 1;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .news-wire-card,
+  .insta-panel {
+    padding: 16px;
+    border-radius: 18px;
+  }
+
+  .news-item {
+    padding: 11px 0;
+  }
+
+  .news-summary {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+}
+
+@media (min-width: 680px) {
+  .section-more-btn {
+    width: auto;
+    min-width: 220px;
+  }
+}
+
+
 
