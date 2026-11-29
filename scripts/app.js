@@ -479,7 +479,7 @@
       reveals.forEach((el) => el.classList.add('is-visible'));
     }
 
-    const sections = ['pulse', 'weather', 'map', 'explore', 'news']
+    const sections = ['weather', 'pulse', 'news', 'explore', 'map']
       .map((id) => document.getElementById(id))
       .filter(Boolean);
 

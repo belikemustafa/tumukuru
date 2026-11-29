@@ -19,8 +19,7 @@
       // Hero
       heroEyebrow: 'Kalpataru Nadu · Shaikshanika Nagari',
       heroTitle: 'Tumakuru',
-      heroLead:
-        'Your quiet, live companion to everything moving across Tumakuru — from misty granite hills and live plateau weather to Bengaluru commute alerts, ten taluks, and iconic thatte idli trails.',
+      heroLead: 'Live weather, breaking news, commute, 10 taluks & local guide.',
       metricNow: 'Right Now',
       metricAqi: 'Air Quality',
       metricDistrict: 'District',
@@ -146,8 +145,7 @@
       // Hero
       heroEyebrow: 'ಕಲ್ಪತರು ನಾಡು · ಶೈಕ್ಷಣಿಕ ನಗರಿ',
       heroTitle: 'ತುಮಕೂರು',
-      heroLead:
-        'ತುಮಕೂರಿನ ನೇರ ಹವಾಮಾನ, ಬ್ರೇಕಿಂಗ್ ಸುದ್ದಿ, ಬೆಂಗಳೂರು–ತುಮಕೂರು ಪ್ರಯಾಣ ಮಾಹಿತಿ, ಹತ್ತು ತಾಲೂಕುಗಳ ನಕ್ಷೆ, ಪ್ರಸಿದ್ಧ ತಟ್ಟೆ ಇಡ್ಲಿ ಹಾಗೂ ಪ್ರವಾಸಿ ತಾಣಗಳ ಸರಳ ಮಾರ್ಗದರ್ಶಿ.',
+      heroLead: 'ನೇರ ಹವಾಮಾನ, ತಾಜಾ ಸುದ್ದಿ, ಪ್ರಯಾಣ, 10 ತಾಲೂಕು & ಸ್ಥಳೀಯ ಮಾರ್ಗದರ್ಶಿ.',
       metricNow: 'ಈಗಿನ ಹವಾಮಾನ',
       metricAqi: 'ಗಾಳಿ ಗುಣಮಟ್ಟ',
       metricDistrict: 'ಜಿಲ್ಲೆ',

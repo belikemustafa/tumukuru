@@ -148,6 +148,85 @@
     };
   }
 
+  function getSceneKey(code, isDay) {
+    if (code >= 95) return 'storm';
+    if ((code >= 51 && code <= 67) || (code >= 80 && code <= 82)) return 'rain';
+    if (code === 45 || code === 48) return 'mist';
+    if (code === 3) return 'cloudy';
+    if (code === 2) return 'partly-cloudy';
+    return isDay ? 'clear-day' : 'clear-night';
+  }
+
+  function renderWeatherScene(code, isDay) {
+    const primary = document.getElementById('weather-primary-stage');
+    const sceneEl = document.getElementById('weather-scene');
+    if (!primary || !sceneEl) return;
+
+    const scene = getSceneKey(code, isDay);
+    primary.className = `weather-primary scene-${scene}`;
+
+    const sunMarkup = `
+      <div class="wx-sun-wrap">
+        <div class="wx-sun-glow"></div>
+        <svg class="wx-sun-rays" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+          <line x1="50" y1="6" x2="50" y2="18"/>
+          <line x1="50" y1="82" x2="50" y2="94"/>
+          <line x1="6" y1="50" x2="18" y2="50"/>
+          <line x1="82" y1="50" x2="94" y2="50"/>
+          <line x1="18.9" y1="18.9" x2="27.4" y2="27.4"/>
+          <line x1="72.6" y1="72.6" x2="81.1" y2="81.1"/>
+          <line x1="81.1" y1="18.9" x2="72.6" y2="27.4"/>
+          <line x1="27.4" y1="72.6" x2="18.9" y2="81.1"/>
+        </svg>
+        <div class="wx-sun-core"></div>
+      </div>
+    `;
+
+    const moonMarkup = `
+      <div class="wx-moon-wrap"><div class="wx-moon"></div></div>
+      <span class="wx-star" style="top:18px;right:96px;--dur:2.8s;--delay:0.2s"></span>
+      <span class="wx-star" style="top:42px;right:122px;--dur:3.6s;--delay:1.1s"></span>
+      <span class="wx-star" style="top:24px;right:148px;--dur:3.1s;--delay:0.6s"></span>
+      <span class="wx-star" style="top:64px;right:84px;--dur:4.1s;--delay:1.5s"></span>
+      <span class="wx-star" style="top:54px;right:16px;--dur:2.9s;--delay:0.9s"></span>
+    `;
+
+    const cloudsMarkup = `
+      <div class="wx-cloud wx-cloud-1"></div>
+      <div class="wx-cloud wx-cloud-2"></div>
+    `;
+
+    const rainDrops = Array.from({ length: 12 }, (_, i) => {
+      const left = 8 + i * 11;
+      const dur = (0.95 + (i % 4) * 0.16).toFixed(2);
+      const delay = ((i * 0.19) % 1.4).toFixed(2);
+      return `<span class="wx-drop" style="left:${left}px;--dur:${dur}s;--delay:${delay}s"></span>`;
+    }).join('');
+
+    const mistMarkup = `
+      <div class="wx-mist-band" style="top:22px;width:190px;--dur:9s;--delay:0s"></div>
+      <div class="wx-mist-band" style="top:52px;width:230px;--dur:12s;--delay:1.4s"></div>
+      <div class="wx-mist-band" style="top:84px;width:165px;--dur:10.5s;--delay:0.7s"></div>
+    `;
+
+    if (scene === 'clear-day') {
+      sceneEl.innerHTML = sunMarkup;
+    } else if (scene === 'clear-night') {
+      sceneEl.innerHTML = moonMarkup;
+    } else if (scene === 'partly-cloudy') {
+      sceneEl.innerHTML = (isDay ? sunMarkup : moonMarkup) + cloudsMarkup;
+    } else if (scene === 'cloudy') {
+      sceneEl.innerHTML = cloudsMarkup;
+    } else if (scene === 'mist') {
+      sceneEl.innerHTML = cloudsMarkup + mistMarkup;
+    } else if (scene === 'rain') {
+      sceneEl.innerHTML = cloudsMarkup + `<div class="wx-rain-layer">${rainDrops}</div>`;
+    } else {
+      sceneEl.innerHTML =
+        `<div class="wx-storm-flash"></div>` + cloudsMarkup + `<div class="wx-rain-layer">${rainDrops}</div>`;
+    }
+  }
+
   function renderWeather(data) {
     cachedPayload = data;
     const c = data.current;
@@ -155,6 +234,8 @@
     const h = data.hourly;
     const aqi = data.aqi || { us_aqi: 42, pm2_5: 10.8 };
     const wmo = getWmo(c.weather_code, c.is_day);
+
+    renderWeatherScene(c.weather_code, c.is_day);
 
     // Sync top header chip & hero quick weather (when showing Tumakuru HQ or active taluk)
     const headerChip = document.getElementById('header-weather-val');

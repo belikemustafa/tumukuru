@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>Tumakuru (ತುಮಕೂರು) — City Pulse, Weather, Commute, Map & Local Guide</title>
-  <meta name="description" content="Minimalistic, compact, offline-ready bilingual (English/ಕನ್ನಡ) mobile companion for Tumakuru, Karnataka. Live weather, Bengaluru commute, breaking news, Instagram reels, 10-taluk map, weekend trails, landmarks, restaurants, cafes, shopping & helplines.">
+  <title>Tumakuru (ತುಮಕೂರು) — Live Weather, News, Commute, Explore & District Map</title>
+  <meta name="description" content="Minimalistic, phone-first, offline-ready bilingual (English/ಕನ್ನಡ) companion for Tumakuru, Karnataka. Live animated weather, breaking news, Instagram reels, Bengaluru commute, 10-taluk map, landmarks, restaurants, cafes & shopping.">
   <meta name="theme-color" content="#F6F3EC">
-  <meta property="og:title" content="Tumakuru — City Pulse, Weather, Commute & District Guide">
-  <meta property="og:description" content="Compact, phone-first live companion for Tumakuru: weather, Bengaluru commute, bilingual news, Instagram pulse, 10-taluk map, weekend routes, restaurants, cafes & helplines.">
+  <meta property="og:title" content="Tumakuru — Live Weather, News, Commute & District Guide">
+  <meta property="og:description" content="Phone-first companion for Tumakuru: live animated weather, breaking news, Bengaluru commute, Instagram pulse, restaurants, cafes, landmarks & 10-taluk map.">
   <meta property="og:image" content="./assets/tumakuru-hero.jpg">
   <meta property="og:type" content="website">
 
@@ -35,11 +35,11 @@
       </a>
 
       <nav class="desktop-nav" aria-label="Primary Navigation">
-        <a href="#pulse" data-nav-target="pulse" class="is-active" data-i18n="navPulse">Pulse</a>
-        <a href="#weather" data-nav-target="weather" data-i18n="navWeather">Weather</a>
-        <a href="#map" data-nav-target="map" data-i18n="navMap">District Map</a>
-        <a href="#explore" data-nav-target="explore" data-i18n="navExplore">Explore</a>
+        <a href="#weather" data-nav-target="weather" class="is-active" data-i18n="navWeather">Weather</a>
+        <a href="#pulse" data-nav-target="pulse" data-i18n="navPulse">Pulse</a>
         <a href="#news" data-nav-target="news" data-i18n="navNews">News &amp; Reels</a>
+        <a href="#explore" data-nav-target="explore" data-i18n="navExplore">Explore</a>
+        <a href="#map" data-nav-target="map" data-i18n="navMap">District Map</a>
       </nav>
 
       <div class="header-actions">
@@ -62,7 +62,7 @@
   </header>
 
   <main id="top">
-    <!-- Compact Immersive Hero -->
+    <!-- Clean, Compact, 100%-Readable Hero -->
     <section class="hero">
       <div class="container">
         <div class="hero-frame">
@@ -83,7 +83,7 @@
             <div class="hero-eyebrow" data-i18n="heroEyebrow">Kalpataru Nadu · Shaikshanika Nagari</div>
             <h1 data-i18n="heroTitle">Tumakuru</h1>
             <p class="hero-lead" data-i18n="heroLead">
-              Your quiet, live companion to everything moving across Tumakuru — from misty granite hills and live plateau weather to Bengaluru commute alerts, ten taluks, and iconic thatte idli trails.
+              Live weather, breaking news, commute, 10 taluks &amp; local guide.
             </p>
 
             <div class="hero-metrics">
@@ -126,80 +126,8 @@
       </div>
     </section>
 
-    <!-- Section 1: Compact City Pulse + Extendable Commute & Calendar -->
-    <section class="section reveal" id="pulse">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <div class="section-kicker" data-i18n="pulseKicker">Happening In &amp; Around Tumakuru</div>
-            <h2 class="section-title" data-i18n="pulseTitle">City Pulse</h2>
-          </div>
-          <a href="#news" class="text-link">
-            <span data-i18n="pulseMoreLink">Full News &amp; Instagram Wire</span>
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-          </a>
-        </div>
-
-        <div class="pulse-grid" id="pulse-grid"></div>
-        <div class="section-more-wrap">
-          <button type="button" class="section-more-btn" id="pulse-more-btn"></button>
-        </div>
-
-        <!-- Extendable Bengaluru ↔ Tumakuru Commute Drawer (with inline 1-tap quick pills) -->
-        <div class="accordion-box" id="commute-accordion" data-accordion>
-          <button type="button" class="accordion-trigger" aria-expanded="false" aria-controls="commute-body">
-            <div class="accordion-title-group">
-              <div class="accordion-kicker" data-i18n="commuteKicker">Daily Corridor · 70 km to Bengaluru</div>
-              <div class="accordion-title" data-i18n="commuteTitle">Bengaluru ↔ Tumakuru Commute</div>
-              <div class="accordion-summary" data-i18n="commuteSummary">Trains · NH-48 Traffic · KSRTC</div>
-            </div>
-            <span class="accordion-chevron" aria-hidden="true">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
-            </span>
-          </button>
-
-          <!-- Instant one-tap commute shortcuts visible even while collapsed -->
-          <div class="commute-quick-bar" aria-label="Quick commute shortcuts">
-            <a class="maps-pill" href="https://www.google.com/search?q=Tumakuru+TK+to+Bengaluru+SBC+live+trains+today" target="_blank" rel="noopener noreferrer">🚆 TK → SBC Trains</a>
-            <a class="maps-pill" href="https://www.google.com/maps/dir/?api=1&origin=Tumakuru,+Karnataka&destination=Yesvantpur,+Bengaluru&travelmode=driving" target="_blank" rel="noopener noreferrer">🛣️ NH-48 Traffic</a>
-            <a class="maps-pill" href="https://ksrtc.in/" target="_blank" rel="noopener noreferrer">🚌 KSRTC Buses</a>
-          </div>
-
-          <div class="accordion-body" id="commute-body">
-            <div class="accordion-inner">
-              <div class="accordion-content">
-                <div class="commute-grid" id="commute-grid"></div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Extendable District Festivals, Jatras & Seasons Calendar -->
-        <div class="accordion-box" id="calendar-accordion" data-accordion>
-          <button type="button" class="accordion-trigger" aria-expanded="false" aria-controls="calendar-body">
-            <div class="accordion-title-group">
-              <div class="accordion-kicker" data-i18n="eventsKicker">District Calendar &amp; Seasons</div>
-              <div class="accordion-title" data-i18n="eventsTitle">Festivals, Jatras &amp; Seasons</div>
-              <div class="accordion-summary" data-i18n="eventsSummary">6 seasonal highlights</div>
-            </div>
-            <span class="accordion-chevron" aria-hidden="true">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
-            </span>
-          </button>
-
-          <div class="accordion-body" id="calendar-body">
-            <div class="accordion-inner">
-              <div class="accordion-content">
-                <div class="events-grid" id="events-grid"></div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Section 2: Compact Weather Summary + Extendable Full Forecast -->
-    <section class="section reveal" id="weather">
+    <!-- Priority 1: Live Animated Weather (Immediately Visible First on Phone) -->
+    <section class="section reveal is-visible" id="weather">
       <div class="container">
         <div class="section-head">
           <div>
@@ -223,8 +151,10 @@
         </div>
 
         <div class="weather-shell">
-          <!-- Always-visible compact glance card -->
-          <div class="weather-primary" style="border-bottom:none">
+          <!-- Animated live sky + compact glance card -->
+          <div class="weather-primary scene-clear-day" id="weather-primary-stage" style="border-bottom:none">
+            <div class="weather-scene" id="weather-scene" aria-hidden="true"></div>
+
             <div class="weather-now">
               <div class="weather-location-line">
                 <span id="weather-loc-label">Tumakuru Taluk (822 m)</span>
@@ -244,7 +174,7 @@
               </div>
             </div>
 
-            <!-- 6-metric detailed telemetry grid (kept inside primary on desktop, extendable on phone) -->
+            <!-- 6-metric detailed telemetry grid (collapsible on phone, open on desktop) -->
             <div class="collapsible-region" id="weather-stats-region" data-collapsible-group="weather-full">
               <div class="collapsible-inner">
                 <div class="weather-stats-grid">
@@ -321,7 +251,237 @@
       </div>
     </section>
 
-    <!-- Section 3: Compact Interactive 10-Taluk District Map -->
+    <!-- Priority 2: City Pulse, Quick Bengaluru Commute & Festivals -->
+    <section class="section reveal" id="pulse">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker" data-i18n="pulseKicker">Happening In &amp; Around Tumakuru</div>
+            <h2 class="section-title" data-i18n="pulseTitle">City Pulse</h2>
+          </div>
+          <a href="#news" class="text-link">
+            <span data-i18n="pulseMoreLink">Full News &amp; Instagram Wire</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </a>
+        </div>
+
+        <div class="pulse-grid" id="pulse-grid"></div>
+        <div class="section-more-wrap">
+          <button type="button" class="section-more-btn" id="pulse-more-btn"></button>
+        </div>
+
+        <!-- Extendable Bengaluru ↔ Tumakuru Commute Drawer (with inline 1-tap quick pills) -->
+        <div class="accordion-box" id="commute-accordion" data-accordion>
+          <button type="button" class="accordion-trigger" aria-expanded="false" aria-controls="commute-body">
+            <div class="accordion-title-group">
+              <div class="accordion-kicker" data-i18n="commuteKicker">Daily Corridor · 70 km to Bengaluru</div>
+              <div class="accordion-title" data-i18n="commuteTitle">Bengaluru ↔ Tumakuru Commute</div>
+              <div class="accordion-summary" data-i18n="commuteSummary">Trains · NH-48 Traffic · KSRTC</div>
+            </div>
+            <span class="accordion-chevron" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+            </span>
+          </button>
+
+          <div class="commute-quick-bar" aria-label="Quick commute shortcuts">
+            <a class="maps-pill" href="https://www.google.com/search?q=Tumakuru+TK+to+Bengaluru+SBC+live+trains+today" target="_blank" rel="noopener noreferrer">🚆 TK → SBC Trains</a>
+            <a class="maps-pill" href="https://www.google.com/maps/dir/?api=1&origin=Tumakuru,+Karnataka&destination=Yesvantpur,+Bengaluru&travelmode=driving" target="_blank" rel="noopener noreferrer">🛣️ NH-48 Traffic</a>
+            <a class="maps-pill" href="https://ksrtc.in/" target="_blank" rel="noopener noreferrer">🚌 KSRTC Buses</a>
+          </div>
+
+          <div class="accordion-body" id="commute-body">
+            <div class="accordion-inner">
+              <div class="accordion-content">
+                <div class="commute-grid" id="commute-grid"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Extendable District Festivals, Jatras & Seasons Calendar -->
+        <div class="accordion-box" id="calendar-accordion" data-accordion>
+          <button type="button" class="accordion-trigger" aria-expanded="false" aria-controls="calendar-body">
+            <div class="accordion-title-group">
+              <div class="accordion-kicker" data-i18n="eventsKicker">District Calendar &amp; Seasons</div>
+              <div class="accordion-title" data-i18n="eventsTitle">Festivals, Jatras &amp; Seasons</div>
+              <div class="accordion-summary" data-i18n="eventsSummary">6 seasonal highlights</div>
+            </div>
+            <span class="accordion-chevron" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+            </span>
+          </button>
+
+          <div class="accordion-body" id="calendar-body">
+            <div class="accordion-inner">
+              <div class="accordion-content">
+                <div class="events-grid" id="events-grid"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Priority 3: Breaking News Wire & Instagram Local Pulse -->
+    <section class="section reveal" id="news">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker" data-i18n="newsKicker">Live Wire &amp; Community Feeds</div>
+            <h2 class="section-title" data-i18n="newsTitle">Breaking News &amp; Instagram</h2>
+          </div>
+        </div>
+
+        <div class="news-layout">
+          <!-- News Wire Column -->
+          <div class="news-wire-card">
+            <div class="wire-header">
+              <div class="wire-status" id="news-wire-status">
+                <span class="ticker-dot"></span> Scheduled &amp; Featured Wire
+              </div>
+              <div class="wire-controls">
+                <div class="segmented" role="group" aria-label="Filter news language">
+                  <button type="button" data-news-lang="all" class="is-active">All</button>
+                  <button type="button" data-news-lang="en">EN</button>
+                  <button type="button" data-news-lang="kn" class="kn">ಕನ್ನಡ</button>
+                </div>
+                <button type="button" class="chip-btn" id="news-refresh-btn" style="padding:6px 12px;font-size:0.76rem" data-i18n="refreshWire">
+                  Refresh
+                </button>
+              </div>
+            </div>
+
+            <div class="news-list" id="news-wire-list"></div>
+
+            <div class="section-more-wrap" id="news-more-wrap">
+              <button type="button" class="section-more-btn" id="news-more-btn"></button>
+            </div>
+
+            <!-- Extendable Direct News Desks -->
+            <div class="accordion-box" id="desks-accordion" data-accordion style="margin-top:16px;box-shadow:none">
+              <button type="button" class="accordion-trigger" aria-expanded="false" aria-controls="desks-body" style="padding:12px 14px">
+                <div class="accordion-title-group">
+                  <div class="accordion-title" style="font-size:0.9rem" data-i18n="directDesks">Direct News Desks</div>
+                  <div class="accordion-summary" data-i18n="desksSummary">7 Kannada &amp; English portals</div>
+                </div>
+                <span class="accordion-chevron" aria-hidden="true">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+                </span>
+              </button>
+              <div class="accordion-body" id="desks-body">
+                <div class="accordion-inner">
+                  <div class="accordion-content">
+                    <div class="portal-bar" id="news-portals-bar" style="margin-top:0;padding-top:0;border-top:none"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Compact Instagram Pages Column -->
+          <aside class="insta-panel">
+            <div>
+              <div class="section-kicker" style="margin-bottom:4px" data-i18n="instaKicker">Instagram Local Pulse</div>
+              <h3 style="font-family:var(--font-display);font-size:1.65rem;font-weight:400;line-height:1.1" data-i18n="instaTitle">
+                Tumakuru on Instagram
+              </h3>
+            </div>
+
+            <div class="insta-list" id="insta-pages-list"></div>
+
+            <div class="collapsible-region" id="insta-tags-region">
+              <div class="collapsible-inner">
+                <div style="padding-top:8px">
+                  <div class="sub-block-title" style="margin-bottom:8px" data-i18n="trendingTags">Trending Local Hashtags</div>
+                  <div class="insta-tags" id="insta-tags-list" style="padding-top:0;border-top:none"></div>
+                </div>
+              </div>
+            </div>
+
+            <button type="button" class="section-more-btn" id="insta-more-btn" style="width:100%"></button>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Priority 4: Explore Tumakuru (Landmarks, Restaurants, Cafes, Shopping & Weekend Trails) -->
+    <section class="section reveal" id="explore">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker" data-i18n="exploreKicker">Curated Local Directory</div>
+            <h2 class="section-title" data-i18n="exploreTitle">Explore Tumakuru</h2>
+          </div>
+        </div>
+
+        <!-- Compact swipeable editorial banners on phone -->
+        <div class="editorial-feature-row">
+          <button type="button" class="editorial-banner" id="jump-food-btn" style="text-align:left">
+            <img src="./assets/tumakuru-food.jpg" alt="Steaming Kyathasandra Thatte Idli with white butter, chutneys, and brass filter coffee" loading="lazy">
+            <div class="editorial-banner-body">
+              <div class="editorial-banner-kicker" data-i18n="bannerFoodKicker">Culinary Signature</div>
+              <h3 data-i18n="bannerFoodTitle">The Thatte Idli &amp; Filter Kaapi Trail</h3>
+              <p data-i18n="bannerFoodDesc">From Pavithra Idli at Kyathasandra to 1979-era coffee counters on MG Road.</p>
+            </div>
+          </button>
+
+          <button type="button" class="editorial-banner" id="jump-landmarks-btn" style="text-align:left">
+            <img src="./assets/tumakuru-madhugiri.jpg" alt="Madhugiri Monolith granite hill fort rising over Tumakuru plains" loading="lazy">
+            <div class="editorial-banner-body">
+              <div class="editorial-banner-kicker" data-i18n="bannerHillKicker">Hills &amp; Heritage</div>
+              <h3 data-i18n="bannerHillTitle">Monoliths, Mathas &amp; Blackbuck Plains</h3>
+              <p data-i18n="bannerHillDesc">Climb Asia’s second-largest monolith at Madhugiri or watch clouds lift over DD Hills.</p>
+            </div>
+          </button>
+        </div>
+
+        <!-- Filter Tabs & Instant Search -->
+        <div class="explore-toolbar">
+          <div class="filter-tabs" role="tablist" aria-label="Filter places by category">
+            <button type="button" class="chip-btn is-active" data-place-cat="all" data-i18n="catAll">All Spots</button>
+            <button type="button" class="chip-btn" data-place-cat="landmarks" data-i18n="catLandmarks">Landmarks</button>
+            <button type="button" class="chip-btn" data-place-cat="restaurants" data-i18n="catRestaurants">Restaurants</button>
+            <button type="button" class="chip-btn" data-place-cat="cafes" data-i18n="catCafes">Cafes</button>
+            <button type="button" class="chip-btn" data-place-cat="shopping" data-i18n="catShopping">Shopping</button>
+          </div>
+
+          <div class="search-box">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <label for="place-search" class="sr-only">Search restaurants, cafes, landmarks, or shopping</label>
+            <input type="search" id="place-search" data-i18n-placeholder="searchPlaceholder" placeholder="Search idli, cafes, MG Road, hills…" autocomplete="off">
+          </div>
+        </div>
+
+        <div class="places-grid" id="places-grid"></div>
+        <div class="section-more-wrap" id="places-more-wrap">
+          <button type="button" class="section-more-btn" id="places-more-btn"></button>
+        </div>
+
+        <!-- Extendable Weekend Multi-Stop Trails -->
+        <div class="accordion-box" id="trails-accordion" data-accordion>
+          <button type="button" class="accordion-trigger" aria-expanded="false" aria-controls="trails-body">
+            <div class="accordion-title-group">
+              <div class="accordion-kicker" data-i18n="trailsKicker">Multi-Stop Google Maps Routes</div>
+              <div class="accordion-title" data-i18n="trailsTitle">Weekend Trails from Tumakuru</div>
+              <div class="accordion-summary" data-i18n="trailsSummary">4 multi-stop Google Maps loops</div>
+            </div>
+            <span class="accordion-chevron" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+            </span>
+          </button>
+
+          <div class="accordion-body" id="trails-body">
+            <div class="accordion-inner">
+              <div class="accordion-content">
+                <div class="trails-grid" id="trails-grid"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Priority 5: Interactive 10-Taluk District Map -->
     <section class="section reveal" id="map">
       <div class="container">
         <div class="section-head">
@@ -423,165 +583,6 @@
         </div>
       </div>
     </section>
-
-    <!-- Section 4: Compact Explore Directory + Extendable Weekend Trails -->
-    <section class="section reveal" id="explore">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <div class="section-kicker" data-i18n="exploreKicker">Curated Local Directory</div>
-            <h2 class="section-title" data-i18n="exploreTitle">Explore Tumakuru</h2>
-          </div>
-        </div>
-
-        <!-- Compact swipeable editorial banners on phone -->
-        <div class="editorial-feature-row">
-          <button type="button" class="editorial-banner" id="jump-food-btn" style="text-align:left">
-            <img src="./assets/tumakuru-food.jpg" alt="Steaming Kyathasandra Thatte Idli with white butter, chutneys, and brass filter coffee" loading="lazy">
-            <div class="editorial-banner-body">
-              <div class="editorial-banner-kicker" data-i18n="bannerFoodKicker">Culinary Signature</div>
-              <h3 data-i18n="bannerFoodTitle">The Thatte Idli &amp; Filter Kaapi Trail</h3>
-              <p data-i18n="bannerFoodDesc">From Pavithra Idli at Kyathasandra to 1979-era coffee counters on MG Road.</p>
-            </div>
-          </button>
-
-          <button type="button" class="editorial-banner" id="jump-landmarks-btn" style="text-align:left">
-            <img src="./assets/tumakuru-madhugiri.jpg" alt="Madhugiri Monolith granite hill fort rising over Tumakuru plains" loading="lazy">
-            <div class="editorial-banner-body">
-              <div class="editorial-banner-kicker" data-i18n="bannerHillKicker">Hills &amp; Heritage</div>
-              <h3 data-i18n="bannerHillTitle">Monoliths, Mathas &amp; Blackbuck Plains</h3>
-              <p data-i18n="bannerHillDesc">Climb Asia’s second-largest monolith at Madhugiri or watch clouds lift over DD Hills.</p>
-            </div>
-          </button>
-        </div>
-
-        <!-- Filter Tabs & Instant Search -->
-        <div class="explore-toolbar">
-          <div class="filter-tabs" role="tablist" aria-label="Filter places by category">
-            <button type="button" class="chip-btn is-active" data-place-cat="all" data-i18n="catAll">All Spots</button>
-            <button type="button" class="chip-btn" data-place-cat="landmarks" data-i18n="catLandmarks">Landmarks</button>
-            <button type="button" class="chip-btn" data-place-cat="restaurants" data-i18n="catRestaurants">Restaurants</button>
-            <button type="button" class="chip-btn" data-place-cat="cafes" data-i18n="catCafes">Cafes</button>
-            <button type="button" class="chip-btn" data-place-cat="shopping" data-i18n="catShopping">Shopping</button>
-          </div>
-
-          <div class="search-box">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-            <label for="place-search" class="sr-only">Search restaurants, cafes, landmarks, or shopping</label>
-            <input type="search" id="place-search" data-i18n-placeholder="searchPlaceholder" placeholder="Search idli, cafes, MG Road, hills…" autocomplete="off">
-          </div>
-        </div>
-
-        <div class="places-grid" id="places-grid"></div>
-        <div class="section-more-wrap" id="places-more-wrap">
-          <button type="button" class="section-more-btn" id="places-more-btn"></button>
-        </div>
-
-        <!-- Extendable Weekend Multi-Stop Trails -->
-        <div class="accordion-box" id="trails-accordion" data-accordion>
-          <button type="button" class="accordion-trigger" aria-expanded="false" aria-controls="trails-body">
-            <div class="accordion-title-group">
-              <div class="accordion-kicker" data-i18n="trailsKicker">Multi-Stop Google Maps Routes</div>
-              <div class="accordion-title" data-i18n="trailsTitle">Weekend Trails from Tumakuru</div>
-              <div class="accordion-summary" data-i18n="trailsSummary">4 multi-stop Google Maps loops</div>
-            </div>
-            <span class="accordion-chevron" aria-hidden="true">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
-            </span>
-          </button>
-
-          <div class="accordion-body" id="trails-body">
-            <div class="accordion-inner">
-              <div class="accordion-content">
-                <div class="trails-grid" id="trails-grid"></div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Section 5: Compact Breaking News Wire + Extendable Desks & Instagram -->
-    <section class="section reveal" id="news">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <div class="section-kicker" data-i18n="newsKicker">Live Wire &amp; Community Feeds</div>
-            <h2 class="section-title" data-i18n="newsTitle">Breaking News &amp; Instagram</h2>
-          </div>
-        </div>
-
-        <div class="news-layout">
-          <!-- News Wire Column -->
-          <div class="news-wire-card">
-            <div class="wire-header">
-              <div class="wire-status" id="news-wire-status">
-                <span class="ticker-dot"></span> Scheduled &amp; Featured Wire
-              </div>
-              <div class="wire-controls">
-                <div class="segmented" role="group" aria-label="Filter news language">
-                  <button type="button" data-news-lang="all" class="is-active">All</button>
-                  <button type="button" data-news-lang="en">EN</button>
-                  <button type="button" data-news-lang="kn" class="kn">ಕನ್ನಡ</button>
-                </div>
-                <button type="button" class="chip-btn" id="news-refresh-btn" style="padding:6px 12px;font-size:0.76rem" data-i18n="refreshWire">
-                  Refresh
-                </button>
-              </div>
-            </div>
-
-            <div class="news-list" id="news-wire-list"></div>
-
-            <div class="section-more-wrap" id="news-more-wrap">
-              <button type="button" class="section-more-btn" id="news-more-btn"></button>
-            </div>
-
-            <!-- Extendable Direct News Desks -->
-            <div class="accordion-box" id="desks-accordion" data-accordion style="margin-top:16px;box-shadow:none">
-              <button type="button" class="accordion-trigger" aria-expanded="false" aria-controls="desks-body" style="padding:12px 14px">
-                <div class="accordion-title-group">
-                  <div class="accordion-title" style="font-size:0.9rem" data-i18n="directDesks">Direct News Desks</div>
-                  <div class="accordion-summary" data-i18n="desksSummary">7 Kannada &amp; English portals</div>
-                </div>
-                <span class="accordion-chevron" aria-hidden="true">
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
-                </span>
-              </button>
-              <div class="accordion-body" id="desks-body">
-                <div class="accordion-inner">
-                  <div class="accordion-content">
-                    <div class="portal-bar" id="news-portals-bar" style="margin-top:0;padding-top:0;border-top:none"></div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Compact Instagram Pages Column -->
-          <aside class="insta-panel">
-            <div>
-              <div class="section-kicker" style="margin-bottom:4px" data-i18n="instaKicker">Instagram Local Pulse</div>
-              <h3 style="font-family:var(--font-display);font-size:1.65rem;font-weight:400;line-height:1.1" data-i18n="instaTitle">
-                Tumakuru on Instagram
-              </h3>
-            </div>
-
-            <div class="insta-list" id="insta-pages-list"></div>
-
-            <div class="collapsible-region" id="insta-tags-region">
-              <div class="collapsible-inner">
-                <div style="padding-top:8px">
-                  <div class="sub-block-title" style="margin-bottom:8px" data-i18n="trendingTags">Trending Local Hashtags</div>
-                  <div class="insta-tags" id="insta-tags-list" style="padding-top:0;border-top:none"></div>
-                </div>
-              </div>
-            </div>
-
-            <button type="button" class="section-more-btn" id="insta-more-btn" style="width:100%"></button>
-          </aside>
-        </div>
-      </div>
-    </section>
   </main>
 
   <!-- Footer -->
@@ -592,11 +593,11 @@
         <p style="margin-top:4px" data-i18n="footerNote">Built for effortless mobile &amp; offline PWA browsing · Live weather via Open-Meteo · Automated news wire via GitHub Actions.</p>
       </div>
       <div class="footer-links">
-        <a href="#pulse" data-i18n="navPulse">Pulse</a>
         <a href="#weather" data-i18n="navWeather">Weather</a>
-        <a href="#map" data-i18n="navMap">District Map</a>
-        <a href="#explore" data-i18n="navExplore">Explore</a>
+        <a href="#pulse" data-i18n="navPulse">Pulse</a>
         <a href="#news" data-i18n="navNewsShort">News</a>
+        <a href="#explore" data-i18n="navExplore">Explore</a>
+        <a href="#map" data-i18n="navMap">District Map</a>
         <button type="button" data-open-utilities style="color:var(--accent);font-weight:600" data-i18n="utilitiesBtn">Helplines</button>
         <a href="https://tumkur.nic.in/en/" target="_blank" rel="noopener noreferrer">tumkur.nic.in ↗</a>
       </div>
@@ -637,27 +638,27 @@
     </div>
   </div>
 
-  <!-- Mobile Floating Bottom App Bar -->
+  <!-- Mobile Floating Bottom App Bar (Ordered by Daily Phone Priority) -->
   <nav class="mobile-bottom-nav" aria-label="Mobile Quick Navigation">
-    <a href="#pulse" data-nav-target="pulse" class="is-active">
-      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2"/></svg>
-      <span data-i18n="navPulse">Pulse</span>
-    </a>
-    <a href="#weather" data-nav-target="weather">
+    <a href="#weather" data-nav-target="weather" class="is-active">
       <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="M20 12h2"/><path d="m19.07 4.93-1.41 1.41"/><path d="M15.947 12.65a4 4 0 0 0-5.925-4.128"/><path d="M13 22H7a5 5 0 1 1 4.9-6H13a3 3 0 0 1 0 6Z"/></svg>
       <span data-i18n="navWeather">Weather</span>
     </a>
-    <a href="#map" data-nav-target="map">
-      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/><line x1="9" x2="9" y1="3" y2="18"/><line x1="15" x2="15" y1="6" y2="21"/></svg>
-      <span data-i18n="navMapShort">Map</span>
+    <a href="#pulse" data-nav-target="pulse">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2"/></svg>
+      <span data-i18n="navPulse">Pulse</span>
+    </a>
+    <a href="#news" data-nav-target="news">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/><path d="M18 14h-8"/><path d="M15 18h-5"/><path d="M10 6h8v4h-8V6Z"/></svg>
+      <span data-i18n="navNewsShort">News</span>
     </a>
     <a href="#explore" data-nav-target="explore">
       <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
       <span data-i18n="navExplore">Explore</span>
     </a>
-    <a href="#news" data-nav-target="news">
-      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/><path d="M18 14h-8"/><path d="M15 18h-5"/><path d="M10 6h8v4h-8V6Z"/></svg>
-      <span data-i18n="navNewsShort">News</span>
+    <a href="#map" data-nav-target="map">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/><line x1="9" x2="9" y1="3" y2="18"/><line x1="15" x2="15" y1="6" y2="21"/></svg>
+      <span data-i18n="navMapShort">Map</span>
     </a>
   </nav>
 
