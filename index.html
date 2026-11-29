@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Tumakuru (ತುಮಕೂರು) — City Pulse, Weather, District Map & Local Guide</title>
+  <meta name="description" content="Minimalistic, mobile-first companion for Tumakuru (Tumkur), Karnataka. Detailed live weather, breaking news from portals & Instagram, interactive 10-taluk district map, landmarks, restaurants, cafes, and shopping.">
+  <meta name="theme-color" content="#F6F3EC">
+  <meta property="og:title" content="Tumakuru — City Pulse, Weather, District Map & Local Guide">
+  <meta property="og:description" content="Live weather, breaking news, Instagram pulse, 10-taluk interactive map, famous restaurants, cafes, landmarks & shopping in Tumakuru, Karnataka.">
+  <meta property="og:image" content="./assets/tumakuru-hero.jpg">
+  <meta property="og:type" content="website">
+
+  <link rel="icon" type="image/svg+xml" href="./assets/icon.svg">
+  <link rel="manifest" href="./manifest.json">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Noto+Sans+Kannada:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="./styles/main.css">
+</head>
+<body>
+  <!-- Sticky Minimal Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="Tumakuru Home">
+        <span class="brand-title">Tumakuru</span>
+        <span class="brand-kn kn">ತುಮಕೂರು</span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Primary Navigation">
+        <a href="#pulse" data-nav-target="pulse" class="is-active">Pulse</a>
+        <a href="#weather" data-nav-target="weather">Weather</a>
+        <a href="#map" data-nav-target="map">District Map</a>
+        <a href="#explore" data-nav-target="explore">Explore</a>
+        <a href="#news" data-nav-target="news">News &amp; Reels</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="#weather" class="header-weather-chip tnum" id="header-weather-chip" aria-label="Jump to detailed weather">
+          <span id="header-weather-val">🌤️ 26°C</span>
+        </a>
+        <button type="button" class="icon-btn" id="theme-toggle" aria-label="Toggle light and dark theme">
+          <svg id="icon-moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+          <svg id="icon-sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:none"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Immersive Hero -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-frame">
+          <img
+            src="./assets/tumakuru-hero.jpg"
+            alt="Golden sunrise mist rolling over the granite boulders and hilltop temple of Devarayanadurga in Tumakuru, Karnataka"
+            class="hero-img"
+            fetchpriority="high"
+          >
+          <div class="hero-scrim" aria-hidden="true"></div>
+
+          <div class="hero-top-meta">
+            <span>13.34° N, 77.11° E · Karnataka</span>
+            <span class="tnum" id="hero-ist-time">--:-- IST</span>
+          </div>
+
+          <div class="hero-content">
+            <div class="hero-eyebrow">Kalpataru Nadu · Shaikshanika Nagari</div>
+            <h1>Tumakuru</h1>
+            <p class="hero-lead">
+              Your quiet, live companion to everything moving across Tumakuru — from misty granite hills and live plateau weather to breaking local news, ten taluks, and iconic thatte idli trails.
+            </p>
+
+            <div class="hero-metrics">
+              <div class="hero-metric-item">
+                <span class="hero-metric-label">Right Now</span>
+                <span class="hero-metric-value tnum" id="hero-weather-temp">26°C · Pleasant</span>
+              </div>
+              <div class="hero-metric-item">
+                <span class="hero-metric-label">Air Quality</span>
+                <span class="hero-metric-value tnum" id="hero-weather-cond">AQI 44 (Good)</span>
+              </div>
+              <div class="hero-metric-item">
+                <span class="hero-metric-label">District</span>
+                <span class="hero-metric-value">10 Taluks · 822 m Elev.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Breaking News Wire Ticker -->
+        <div class="ticker-wrap" aria-label="Breaking Tumakuru News">
+          <span class="ticker-label">
+            <span class="ticker-dot" aria-hidden="true"></span>
+            Breaking
+          </span>
+          <div class="ticker-viewport">
+            <a href="#news" id="breaking-ticker-link" class="ticker-link" target="_blank" rel="noopener noreferrer">
+              Loading latest Tumakuru headlines…
+            </a>
+          </div>
+          <div class="ticker-controls">
+            <button type="button" class="ticker-btn" id="ticker-prev" aria-label="Previous headline">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+            </button>
+            <button type="button" class="ticker-btn" id="ticker-next" aria-label="Next headline">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 1: City Pulse / Happenings -->
+    <section class="section reveal" id="pulse">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">Happening In &amp; Around Tumakuru</div>
+            <h2 class="section-title">City Pulse</h2>
+            <p class="section-sub">
+              Key civic developments, transit upgrades, water projects, and seasonal moments shaping Tumakuru right now.
+            </p>
+          </div>
+          <a href="#news" class="text-link">
+            Full News &amp; Instagram Wire
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </a>
+        </div>
+
+        <div class="pulse-grid" id="pulse-grid"></div>
+      </div>
+    </section>
+
+    <!-- Section 2: Detailed Live Weather -->
+    <section class="section reveal" id="weather">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">Live Plateau Telemetry</div>
+            <h2 class="section-title">Detailed Weather</h2>
+            <p class="section-sub">
+              Real-time conditions, air quality, UV exposure, hourly outlook, and 7-day forecast for Tumakuru and all ten taluks.
+            </p>
+          </div>
+
+          <div class="weather-controls">
+            <label for="weather-taluk-select" class="sr-only">Choose taluk for weather</label>
+            <select id="weather-taluk-select" class="select-pill"></select>
+
+            <div class="segmented" role="group" aria-label="Temperature unit">
+              <button type="button" data-unit="C" class="is-active">°C</button>
+              <button type="button" data-unit="F">°F</button>
+            </div>
+
+            <button type="button" class="icon-btn" id="weather-refresh-btn" aria-label="Refresh weather">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="weather-shell">
+          <div class="weather-primary">
+            <div class="weather-now">
+              <div class="weather-location-line">
+                <span id="weather-loc-label">Tumakuru Taluk (822 m)</span>
+              </div>
+              <div class="weather-temp-row">
+                <div class="weather-big-temp tnum" id="weather-big-temp">26°</div>
+                <div class="weather-condition-block">
+                  <div class="weather-condition-title" id="weather-cond-title">🌤️ Mainly Clear</div>
+                  <div class="weather-condition-sub tnum" id="weather-cond-sub">Feels like 27°C · High 29° / Low 17°</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="weather-stats-grid">
+              <div class="weather-stat">
+                <span class="weather-stat-label">Humidity</span>
+                <span class="weather-stat-val tnum" id="stat-humidity">--%</span>
+                <span class="weather-stat-note" id="stat-humidity-note">Loading…</span>
+              </div>
+              <div class="weather-stat">
+                <span class="weather-stat-label">Wind</span>
+                <span class="weather-stat-val tnum" id="stat-wind">-- km/h</span>
+                <span class="weather-stat-note" id="stat-wind-note">Loading…</span>
+              </div>
+              <div class="weather-stat">
+                <span class="weather-stat-label">UV Index</span>
+                <span class="weather-stat-val tnum" id="stat-uv">--</span>
+                <span class="weather-stat-note" id="stat-uv-note">Peak daily UV</span>
+              </div>
+              <div class="weather-stat">
+                <span class="weather-stat-label">Air Quality</span>
+                <span class="weather-stat-val tnum" id="stat-aqi">-- AQI</span>
+                <span class="weather-stat-note" id="stat-aqi-note">PM2.5 reading</span>
+              </div>
+              <div class="weather-stat">
+                <span class="weather-stat-label">Rain Chance</span>
+                <span class="weather-stat-val tnum" id="stat-rain">--%</span>
+                <span class="weather-stat-note" id="stat-rain-note">Today’s max probability</span>
+              </div>
+              <div class="weather-stat">
+                <span class="weather-stat-label">Sunrise</span>
+                <span class="weather-stat-val tnum" id="stat-sun">--:--</span>
+                <span class="weather-stat-note" id="stat-sun-note">Sunset --:--</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="weather-hourly-wrap">
+            <div class="sub-block-title">
+              <span>Next 18 Hours</span>
+              <span>Swipe →</span>
+            </div>
+            <div class="hourly-strip" id="weather-hourly"></div>
+          </div>
+
+          <div class="weather-daily-wrap">
+            <div class="sub-block-title">
+              <span>7-Day Outlook</span>
+              <span>Low / High Range</span>
+            </div>
+            <div class="daily-list" id="weather-daily"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Interactive 10-Taluk District Map -->
+    <section class="section reveal" id="map">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">Cartography · 10 Sub-Districts</div>
+            <h2 class="section-title">Tumakuru District Map</h2>
+            <p class="section-sub">
+              Tap any of Tumakuru’s 10 taluks — including Pavagada, Karnataka’s only discontiguous taluk — or switch to the live street map.
+            </p>
+          </div>
+
+          <div class="segmented" role="group" aria-label="Map view mode">
+            <button type="button" data-map-mode="taluks" class="is-active">District Taluks</button>
+            <button type="button" data-map-mode="street">Live Street Map</button>
+          </div>
+        </div>
+
+        <div class="map-layout">
+          <div class="map-canvas-card">
+            <div class="svg-map-stage" id="svg-map-stage">
+              <svg
+                id="tumakuru-map-svg"
+                class="tumakuru-svg"
+                viewBox="0 0 560 540"
+                role="img"
+                aria-label="Interactive map of Tumakuru district showing all 10 taluks and bordering districts"
+              ></svg>
+            </div>
+
+            <div class="osm-frame-wrap" id="osm-map-stage" hidden>
+              <iframe
+                id="osm-iframe"
+                title="Live OpenStreetMap of Tumakuru District"
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+              ></iframe>
+            </div>
+
+            <div class="taluk-chip-bar" id="taluk-chip-bar" aria-label="Quick taluk selector"></div>
+          </div>
+
+          <aside class="taluk-inspector" aria-live="polite">
+            <div>
+              <div class="taluk-head">
+                <div>
+                  <h3 class="taluk-name" id="inspector-name">Tumakuru Taluk</h3>
+                  <div class="taluk-kn" id="inspector-kn">ತುಮಕೂರು</div>
+                </div>
+                <span class="taluk-badge" id="inspector-badge">District HQ</span>
+              </div>
+
+              <div class="taluk-facts" style="margin-top:16px">
+                <div>
+                  <div class="taluk-fact-label">From City</div>
+                  <div class="taluk-fact-val tnum" id="inspector-dist">0 km</div>
+                </div>
+                <div>
+                  <div class="taluk-fact-label">Elevation</div>
+                  <div class="taluk-fact-val tnum" id="inspector-elev">822 m</div>
+                </div>
+                <div>
+                  <div class="taluk-fact-label">Coords</div>
+                  <div class="taluk-fact-val tnum" id="inspector-coords" style="font-size:0.82rem">13.34°N</div>
+                </div>
+              </div>
+
+              <p class="taluk-desc" id="inspector-desc" style="margin-top:14px"></p>
+
+              <div class="taluk-highlights" style="margin-top:16px">
+                <h4>Notable Places &amp; Identity</h4>
+                <ul class="highlight-list" id="inspector-highlights"></ul>
+              </div>
+            </div>
+
+            <div class="taluk-actions">
+              <button type="button" class="btn btn-primary" id="inspector-weather-btn">
+                Check Live Weather
+              </button>
+              <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" id="inspector-maps-link">
+                Open in Google Maps
+              </a>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: Explore Tumakuru (Landmarks, Restaurants, Cafes, Shopping) -->
+    <section class="section reveal" id="explore">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">Curated Local Directory</div>
+            <h2 class="section-title">Explore Tumakuru</h2>
+            <p class="section-sub">
+              Famous landmarks, Kyathasandra thatte idli legends, SIT &amp; SS Puram cafes, and classic shopping streets — with instant directions.
+            </p>
+          </div>
+        </div>
+
+        <!-- Editorial Visual Highlights -->
+        <div class="editorial-feature-row">
+          <button type="button" class="editorial-banner" id="jump-food-btn" style="text-align:left">
+            <img src="./assets/tumakuru-food.jpg" alt="Steaming Kyathasandra Thatte Idli with white butter, chutneys, and brass filter coffee" loading="lazy">
+            <div class="editorial-banner-body">
+              <div class="editorial-banner-kicker">Culinary Signature</div>
+              <h3>The Thatte Idli &amp; Filter Kaapi Trail</h3>
+              <p>From Pavithra Idli at Kyathasandra to 1979-era coffee counters on MG Road.</p>
+            </div>
+          </button>
+
+          <button type="button" class="editorial-banner" id="jump-landmarks-btn" style="text-align:left">
+            <img src="./assets/tumakuru-madhugiri.jpg" alt="Madhugiri Monolith granite hill fort rising over Tumakuru plains" loading="lazy">
+            <div class="editorial-banner-body">
+              <div class="editorial-banner-kicker">Hills &amp; Heritage</div>
+              <h3>Monoliths, Mathas &amp; Blackbuck Plains</h3>
+              <p>Climb Asia’s second-largest monolith at Madhugiri or watch clouds lift over DD Hills.</p>
+            </div>
+          </button>
+        </div>
+
+        <!-- Filter Tabs & Instant Search -->
+        <div class="explore-toolbar">
+          <div class="filter-tabs" role="tablist" aria-label="Filter places by category">
+            <button type="button" class="chip-btn is-active" data-place-cat="all">All Spots</button>
+            <button type="button" class="chip-btn" data-place-cat="landmarks">Landmarks</button>
+            <button type="button" class="chip-btn" data-place-cat="restaurants">Restaurants</button>
+            <button type="button" class="chip-btn" data-place-cat="cafes">Cafes</button>
+            <button type="button" class="chip-btn" data-place-cat="shopping">Shopping</button>
+          </div>
+
+          <div class="search-box">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <label for="place-search" class="sr-only">Search restaurants, cafes, landmarks, or shopping</label>
+            <input type="search" id="place-search" placeholder="Search idli, cafes, MG Road, hills…" autocomplete="off">
+          </div>
+        </div>
+
+        <div class="places-grid" id="places-grid"></div>
+      </div>
+    </section>
+
+    <!-- Section 5: Breaking News Sites & Instagram Pages -->
+    <section class="section reveal" id="news">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">Live Wire &amp; Community Feeds</div>
+            <h2 class="section-title">Breaking News &amp; Instagram</h2>
+            <p class="section-sub">
+              Fresh headlines from Kannada &amp; English newsrooms paired with Tumakuru’s fastest local Instagram pages and reels.
+            </p>
+          </div>
+        </div>
+
+        <div class="news-layout">
+          <!-- News Wire Column -->
+          <div class="news-wire-card">
+            <div class="wire-header">
+              <div class="wire-status" id="news-wire-status">
+                <span class="ticker-dot"></span> Breaking &amp; Featured Wire
+              </div>
+              <button type="button" class="chip-btn" id="news-refresh-btn" style="padding:6px 12px;font-size:0.76rem">
+                Refresh Wire
+              </button>
+            </div>
+
+            <div class="news-list" id="news-wire-list"></div>
+
+            <div>
+              <div class="sub-block-title" style="margin-top:18px;margin-bottom:0">Direct News Desks</div>
+              <div class="portal-bar" id="news-portals-bar" style="margin-top:10px;padding-top:10px"></div>
+            </div>
+          </div>
+
+          <!-- Instagram Pages Column -->
+          <aside class="insta-panel">
+            <div>
+              <div class="section-kicker" style="margin-bottom:4px">Instagram Local Pulse</div>
+              <h3 style="font-family:var(--font-display);font-size:1.75rem;font-weight:400;line-height:1.1">
+                Tumakuru on Instagram
+              </h3>
+              <p style="font-size:0.86rem;color:var(--ink-secondary);margin-top:6px">
+                Tap straight into breaking reels, traffic alerts, food spots, and street photography across the district.
+              </p>
+            </div>
+
+            <div class="insta-list" id="insta-pages-list"></div>
+
+            <div>
+              <div class="sub-block-title" style="margin-bottom:8px">Trending Local Hashtags</div>
+              <div class="insta-tags" id="insta-tags-list" style="padding-top:0;border-top:none"></div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <div class="footer-brand">Tumakuru <span class="kn" style="font-size:0.95rem;color:var(--ink-muted)">ತುಮಕೂರು</span></div>
+        <p style="margin-top:4px">Built for effortless mobile &amp; desktop browsing · Live weather via Open-Meteo · Maps via OpenStreetMap &amp; Google Maps.</p>
+      </div>
+      <div class="footer-links">
+        <a href="#pulse">Pulse</a>
+        <a href="#weather">Weather</a>
+        <a href="#map">10 Taluks</a>
+        <a href="#explore">Explore</a>
+        <a href="#news">News</a>
+        <a href="https://tumkur.nic.in/en/" target="_blank" rel="noopener noreferrer">tumkur.nic.in ↗</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Mobile Floating Bottom App Bar -->
+  <nav class="mobile-bottom-nav" aria-label="Mobile Quick Navigation">
+    <a href="#pulse" data-nav-target="pulse" class="is-active">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2"/></svg>
+      <span>Pulse</span>
+    </a>
+    <a href="#weather" data-nav-target="weather">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="M20 12h2"/><path d="m19.07 4.93-1.41 1.41"/><path d="M15.947 12.65a4 4 0 0 0-5.925-4.128"/><path d="M13 22H7a5 5 0 1 1 4.9-6H13a3 3 0 0 1 0 6Z"/></svg>
+      <span>Weather</span>
+    </a>
+    <a href="#map" data-nav-target="map">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/><line x1="9" x2="9" y1="3" y2="18"/><line x1="15" x2="15" y1="6" y2="21"/></svg>
+      <span>Map</span>
+    </a>
+    <a href="#explore" data-nav-target="explore">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
+      <span>Explore</span>
+    </a>
+    <a href="#news" data-nav-target="news">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/><path d="M18 14h-8"/><path d="M15 18h-5"/><path d="M10 6h8v4h-8V6Z"/></svg>
+      <span>News</span>
+    </a>
+  </nav>
+
+  <script src="./scripts/data.js"></script>
+  <script src="./scripts/weather.js"></script>
+  <script src="./scripts/news.js"></script>
+  <script src="./scripts/map.js"></script>
+  <script src="./scripts/app.js"></script>
+</body>
+</html>

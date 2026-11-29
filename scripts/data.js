@@ -1,0 +1,759 @@
+/* ==========================================================================
+   TUMAKURU — Curated Local Dataset
+   Authentic taluks, landmarks, eateries, cafes, shopping, news & Instagram
+   ========================================================================== */
+
+window.TUMAKURU_DATA = {
+  city: {
+    name: 'Tumakuru',
+    kn: 'ತುಮಕೂರು',
+    epithet: 'Kalpataru Nadu · Shaikshanika Nagari',
+    lat: 13.3392,
+    lon: 77.1140,
+    elevation: '822 m'
+  },
+
+  /* ------------------------------------------------------------------------
+     10 Taluks of Tumakuru District (accurately arranged on a 560x540 SVG)
+     Note: Pavagada is Karnataka's only discontiguous taluk (NE exclave).
+     ------------------------------------------------------------------------ */
+  taluks: [
+    {
+      id: 'tumakuru',
+      name: 'Tumakuru',
+      kn: 'ತುಮಕೂರು',
+      badge: 'District HQ',
+      lat: 13.3392,
+      lon: 77.1140,
+      distance: '0 km',
+      elevation: '822 m',
+      knownFor: 'Education, Siddaganga & Smart City',
+      description:
+        'The vibrant headquarters of Tumakuru district, framed by the Devarayanadurga hills and anchored by Shree Siddaganga Matha, SIT, Tumkur University, and the upcoming CBIC Industrial Smart City.',
+      highlights: [
+        'Shree Siddaganga Matha & Kyathasandra Thatte Idli belt',
+        'Devarayanadurga Hills, Yoga & Bhoga Narasimha Temples',
+        'Namada Chilume natural spring & Mandaragiri Jain Hill',
+        'Amanikere Park & Tumakuru Smart City civic spine'
+      ],
+      labelX: 316,
+      labelY: 344,
+      path: 'M 258,288 L 310,276 L 368,314 L 386,368 L 344,398 L 288,390 L 254,352 Z'
+    },
+    {
+      id: 'gubbi',
+      name: 'Gubbi',
+      kn: 'ಗುಬ್ಬಿ',
+      badge: 'Cultural Heart',
+      lat: 13.3119,
+      lon: 76.9403,
+      distance: '19 km W',
+      elevation: '797 m',
+      knownFor: 'Theatre Heritage & HAL Helicopter Plant',
+      description:
+        'Sitting at the geographic center of the district, Gubbi is celebrated for Gubbi Veeranna’s legendary Kannada theatre legacy, lush areca & coconut groves, and India’s largest HAL Helicopter Factory at Bidarehalla Kaval.',
+      highlights: [
+        'HAL Helicopter Factory (India’s largest rotary-wing plant)',
+        'Chidambara Ashrama & Sri Gosala Channabasaveshwara Temple',
+        'Kaidala Chennakeshava Temple (nearby heritage marvel)',
+        'Gubbi Lake & Yettinahole feeder canal corridor'
+      ],
+      labelX: 215,
+      labelY: 334,
+      path: 'M 176,278 L 258,288 L 254,352 L 288,390 L 214,396 L 168,354 Z'
+    },
+    {
+      id: 'kunigal',
+      name: 'Kunigal',
+      kn: 'ಕುಣಿಗಲ್',
+      badge: 'Southern Gate',
+      lat: 13.0258,
+      lon: 77.0254,
+      distance: '38 km S',
+      elevation: '773 m',
+      knownFor: 'Historic Stud Farm & Hill Forts',
+      description:
+        'A scenic southern taluk of forested hills, tanks, and heritage forts along NH-75. Home to the 18th-century Kunigal Stud Farm established during Tipu Sultan’s era and the sweeping vistas of Hutridurga.',
+      highlights: [
+        'Kunigal Stud Farm (one of India’s oldest thoroughbred farms)',
+        'Hutridurga seven-tier granite hill fort',
+        'Markonahalli Dam & reservoir picnic grounds',
+        'Yediyur Siddhalingeshwara Swamy Temple'
+      ],
+      labelX: 288,
+      labelY: 454,
+      path: 'M 214,396 L 288,390 L 344,398 L 366,444 L 328,496 L 242,494 L 210,450 Z'
+    },
+    {
+      id: 'koratagere',
+      name: 'Koratagere',
+      kn: 'ಕೊರಟಗೆರೆ',
+      badge: 'Eastern Hills',
+      lat: 13.5245,
+      lon: 77.2345,
+      distance: '26 km NE',
+      elevation: '750 m',
+      knownFor: 'Goravanahalli & Siddara Betta',
+      description:
+        'Nestled between rocky hill chains and fertile valleys northeast of Tumakuru city, Koratagere draws pilgrims to Goravanahalli Mahalakshmi Temple and trekkers to the medicinal caves of Siddara Betta.',
+      highlights: [
+        'Goravanahalli Sri Mahalakshmi Temple',
+        'Siddara Betta (Hill of Saints) cave trek & herbal flora',
+        'Theetha Dam & Jayamangali river basin',
+        'Upcoming Tumakuru–Rayadurga railway link'
+      ],
+      labelX: 356,
+      labelY: 268,
+      path: 'M 294,230 L 366,216 L 414,264 L 368,314 L 310,276 Z'
+    },
+    {
+      id: 'madhugiri',
+      name: 'Madhugiri',
+      kn: 'ಮಧುಗಿರಿ',
+      badge: 'Monolith Icon',
+      lat: 13.6606,
+      lon: 77.2116,
+      distance: '43 km NE',
+      elevation: '787 m',
+      knownFor: 'Asia’s 2nd Largest Monolith & Blackbucks',
+      description:
+        'Defined by the dramatic 3,930-ft Madhugiri Betta monolith crowned with a Vijayanagara-era hill fort, plus the open grasslands of the Jayamangali Blackbuck Conservation Reserve.',
+      highlights: [
+        'Madhugiri Fort — Asia’s second-largest monolithic rock trek',
+        'Jayamangali Blackbuck Conservation Reserve (Maidenahalli)',
+        'Channarayana Durga hilltop fortress ruins',
+        'Midigeshi Fort & Dandina Maramma Temple'
+      ],
+      labelX: 330,
+      labelY: 186,
+      path: 'M 262,150 L 344,142 L 398,176 L 366,216 L 294,230 L 266,204 Z'
+    },
+    {
+      id: 'sira',
+      name: 'Sira',
+      kn: 'ಶಿರಾ',
+      badge: 'Historic NH-48',
+      lat: 13.7412,
+      lon: 76.9041,
+      distance: '52 km NW',
+      elevation: '662 m',
+      knownFor: 'Deccan Sultanate Heritage & Storks',
+      description:
+        'A historic crossroads on the Bengaluru–Pune NH-48 highway that once served as a Mughal subah capital of the Deccan. Famous for Kasturi Ranganatha temple, Malik Rihan Dargah, and Kaggaladu’s painted storks.',
+      highlights: [
+        'Kaggaladu Bird Sanctuary (South Asia’s 2nd largest painted stork heronry)',
+        'Sira Fort, Jama Masjid & Malik Rihan Dargah',
+        'Seebi Narasimha Swamy Temple with 18th-century murals',
+        'Major highway food & transit hub on NH-48'
+      ],
+      labelX: 204,
+      labelY: 186,
+      path: 'M 140,152 L 222,126 L 262,150 L 266,204 L 294,230 L 258,288 L 176,278 L 154,232 Z'
+    },
+    {
+      id: 'pavagada',
+      name: 'Pavagada',
+      kn: 'ಪಾವಗಡ',
+      badge: 'Solar Exclave',
+      lat: 14.1011,
+      lon: 77.2804,
+      distance: '98 km N',
+      elevation: '646 m',
+      knownFor: '2 GW Solar Park & Seven-Layer Fort',
+      description:
+        'Karnataka’s only geographically discontiguous taluk — separated from mainland Tumakuru by Madakasira (Andhra Pradesh). Home to the colossal Shakti Sthala Pavagada Solar Park and a striking hill fort.',
+      highlights: [
+        'Pavagada Solar Park (Shakti Sthala) — 13,000-acre renewable powerhouse',
+        'Pavagada Fort (seven-tiered granite hill fortress)',
+        'Sri Shani Mahatma Temple & Nidugal Fort trek',
+        'Newly completed Doddahalli–Pavagada broad-gauge rail stretch'
+      ],
+      labelX: 432,
+      labelY: 94,
+      isExclave: true,
+      path: 'M 380,62 L 448,46 L 494,76 L 484,126 L 424,142 L 376,112 Z'
+    },
+    {
+      id: 'chikkanayakanahalli',
+      name: 'Chikkanayakanahalli',
+      kn: 'ಚಿಕ್ಕನಾಯಕನಹಳ್ಳಿ',
+      badge: 'Western Belt',
+      lat: 13.4177,
+      lon: 76.6184,
+      distance: '65 km W',
+      elevation: '804 m',
+      knownFor: 'Mineral Hills & Coconut Groves',
+      description:
+        'Stretching along Tumakuru’s western border toward Chitradurga and Chikkamagaluru, known for iron-ore ridges, tranquil coconut plantations, and ancient Hoysala shrines.',
+      highlights: [
+        'Huliyar heritage town & Tattekere temple belt',
+        'Borankanive Reservoir & scenic hillside drives',
+        'Tammadihalli & Settikere Hoysala-era shrines',
+        'Lush coconut and arecanut farming heartland'
+      ],
+      labelX: 120,
+      labelY: 286,
+      path: 'M 72,248 L 154,232 L 176,278 L 168,354 L 98,342 L 66,304 Z'
+    },
+    {
+      id: 'tiptur',
+      name: 'Tiptur',
+      kn: 'ತಿಪಟೂರು',
+      badge: 'Copra Capital',
+      lat: 13.2568,
+      lon: 76.4776,
+      distance: '73 km W',
+      elevation: '862 m',
+      knownFor: 'Kalpataru Coconut & Copra Market',
+      description:
+        'The proud "Kalpataru Nadu" core of Tumakuru — India’s renowned hub for ball copra and tender coconuts, alongside timeless Hoysala temples and Kalpataru educational campuses.',
+      highlights: [
+        'Asia-famous Tiptur APMC Copra & Coconut Market',
+        'Aralaguppe Chennakeshava Temple (13th-century Hoysala gem)',
+        'Kibbanahalli & Nonavinakere heritage temples',
+        'Kalpataru Institute of Technology (KIT) campus town'
+      ],
+      labelX: 88,
+      labelY: 388,
+      path: 'M 44,364 L 98,342 L 144,366 L 130,428 L 62,422 Z'
+    },
+    {
+      id: 'turuvekere',
+      name: 'Turuvekere',
+      kn: 'ತುರುವೇಕೆರೆ',
+      badge: 'Hoysala Trail',
+      lat: 13.1605,
+      lon: 76.6669,
+      distance: '62 km SW',
+      elevation: '794 m',
+      knownFor: '13th-Century Hoysala Architecture',
+      description:
+        'A quiet, heritage-rich taluk dotted with intricately carved Hoysala temples, palm-lined country roads, and lakeside agrarian towns bridging Tumakuru toward Hassan and Mandya.',
+      highlights: [
+        'Chennakeshava & Moole Shankareswara Hoysala Temples',
+        'Beteraya Swamy Temple & Mayasandra heritage corridor',
+        'Dabbeghatta & traditional jaggery / copra estates',
+        'Peaceful cycling and weekend temple-circuit routes'
+      ],
+      labelX: 172,
+      labelY: 424,
+      path: 'M 144,366 L 168,354 L 214,396 L 210,450 L 146,456 L 130,428 Z'
+    }
+  ],
+
+  /* ------------------------------------------------------------------------
+     Important Stuff Happening In & Around Tumakuru (City Pulse)
+     ------------------------------------------------------------------------ */
+  happenings: [
+    {
+      tag: 'Rail & Commute',
+      date: 'Nov 2026',
+      title: '₹39.5 Cr Road Overbridge & Underbridge Upgrades Launched',
+      summary:
+        'South Western Railway kicked off ROB/RUB packages across key Tumakuru crossings including the BH Road corridor, Batavadi, and Heggere to eliminate daily gate congestion.',
+      location: 'Tumakuru City · BH Road',
+      url: 'https://www.newindianexpress.com/states/karnataka/2026/Jun/10/railway-projects-in-tumakuru-bengaluru-must-stay-on-schedule-somanna-tells-officials'
+    },
+    {
+      tag: 'Water & Civic',
+      date: 'Nov 2026',
+      title: 'Yettinahole Water Trial Run Reaches Tiptur & Gubbi',
+      summary:
+        'Civil works for releasing Yettinahole drinking water to Tiptur and Gubbi taluks are complete, advancing tank-filling relief across the district.',
+      location: 'Tiptur · Gubbi',
+      url: 'https://www.thehindu.com/news/national/karnataka/trial-run-to-release-yettinahole-water-to-tumakuru-next-week-agriculture-minister/article71724443.ece'
+    },
+    {
+      tag: 'Metro & Rail',
+      date: 'Active DPR',
+      title: '59.6-km Madavara–Tumakuru Metro & Quadruple Rail Line',
+      summary:
+        'BMRCL is preparing the DPR for extending Bengaluru Metro to Tumakuru under PPP mode alongside a four-track railway corridor set to halve Bengaluru commute times.',
+      location: 'Tumakuru – Bengaluru Corridor',
+      url: 'https://infra.economictimes.indiatimes.com/news/urban-transportation/tumakuru-metro-project-to-be-completed-soon-government-approves-feasibility-study/124235938'
+    },
+    {
+      tag: 'New Rail Lines',
+      date: '2026 Milestone',
+      title: 'Pavagada–Doddahalli & Urukere Sections Cleared for Trains',
+      summary:
+        'Statutory CRS safety inspections completed on new stretches of both the Tumakuru–Rayadurga and Tumakuru–Chitradurga–Davangere broad-gauge lines.',
+      location: 'Pavagada · Urukere · Koratagere',
+      url: 'https://www.pib.gov.in/PressReleasePage.aspx?PRID=2283709'
+    },
+    {
+      tag: 'Industry & Jobs',
+      date: 'Phase 1 · 2026',
+      title: 'Tumakuru Industrial Smart City (CBIC Node) Nears Phase 1',
+      summary:
+        'The 1,736-acre priority industrial node near Vasanthanarasapura is poised to bring manufacturing, electronics, and clean-tech jobs to the region.',
+      location: 'Vasanthanarasapura · NH-48',
+      url: 'https://indianexpress.com/article/cities/bangalore/invest-karnataka-25-tumakurus-industrial-smart-city-2026-piyush-goyal-9833519/'
+    },
+    {
+      tag: 'Culture & Season',
+      date: 'Nov – Feb',
+      title: 'Peak Hill-Trek & Winter Morning Season at DD Hills & Madhugiri',
+      summary:
+        'Crisp post-monsoon mornings bring cloud inversions over Devarayanadurga, Namada Chilume deer park, and clear sunrise climbs on Madhugiri Monolith.',
+      location: 'Devarayanadurga · Madhugiri',
+      url: 'https://karnatakatourism.org/destinations/tumakuru/'
+    }
+  ],
+
+  /* ------------------------------------------------------------------------
+     Verified Curated Breaking News (Immediate + Fallback if RSS proxy throttles)
+     ------------------------------------------------------------------------ */
+  fallbackNews: [
+    {
+      title: 'South Western Railway launches ₹39.5 crore road overbridge and underbridge projects in Tumakuru',
+      source: 'SWR / City Desk',
+      published: 'Nov 28, 2026',
+      category: 'Infrastructure',
+      summary: 'New grade-separated bridges across BH Road and city rail crossings aim to ease daily commuter bottlenecks.',
+      link: 'https://news.google.com/search?q=South+Western+Railway+Tumakuru+road+overbridge&hl=en-IN&gl=IN&ceid=IN:en'
+    },
+    {
+      title: 'Trial run to release Yettinahole water to Tumakuru: Tiptur and Gubbi civil works completed',
+      source: 'The Hindu',
+      published: 'Nov 20, 2026',
+      category: 'Civic',
+      summary: 'State seeks Centre nod for trial lifting as 232 km of the 252-km canal network finishes to fill district tanks.',
+      link: 'https://www.thehindu.com/news/national/karnataka/trial-run-to-release-yettinahole-water-to-tumakuru-next-week-agriculture-minister/article71724443.ece'
+    },
+    {
+      title: 'Tumakuru–Rayadurga & Davangere rail projects cross major CRS inspection milestones',
+      source: 'PIB India',
+      published: '2026 Update',
+      category: 'Transit',
+      summary: 'Doddahalli–Pavagada (16 km) and Tumakuru–Urukere (11 km) stretches certified ready following safety trials.',
+      link: 'https://www.pib.gov.in/PressReleasePage.aspx?PRID=2283709'
+    },
+    {
+      title: 'Bengaluru–Tumakuru quadruple rail line project underway to cut travel time nearly in half',
+      source: 'TenNews / Rail Desk',
+      published: '2026 Update',
+      category: 'Transit',
+      summary: 'Dedicated four-track corridor will separate express and commuter passenger trains along the busy NH-48 rail spine.',
+      link: 'https://tennews.in/ktaka-bengaluru-tumakuru-quadruple-rail-line-project-underway-mos-somanna-says-land-acquisition-likely-in-5-6-months/'
+    },
+    {
+      title: '32 ROB & RUB railway projects fast-tracked across Tumakuru Lok Sabha constituency',
+      source: 'The New Indian Express',
+      published: '2026 Update',
+      category: 'Infrastructure',
+      summary: 'Bridges at Panditanahalli, Batavadi, Heggere, Mallasandra, and Nittur targeted for completion in FY 2026–27.',
+      link: 'https://www.newindianexpress.com/states/karnataka/2026/Jun/10/railway-projects-in-tumakuru-bengaluru-must-stay-on-schedule-somanna-tells-officials'
+    },
+    {
+      title: 'BMRCL advances DPR for 59.6-km Madavara to Tumakuru Metro corridor under PPP model',
+      source: 'ET Infra',
+      published: 'Urban Transit',
+      summary: 'Following feasibility approval, the proposed ₹20,649 crore metro extension links Tumakuru directly to Namma Metro Green Line.',
+      link: 'https://infra.economictimes.indiatimes.com/news/urban-transportation/tumakuru-metro-project-to-be-completed-soon-government-approves-feasibility-study/124235938'
+    }
+  ],
+
+  /* ------------------------------------------------------------------------
+     Direct Tumakuru News Sites & Portals
+     ------------------------------------------------------------------------ */
+  newsPortals: [
+    {
+      name: 'Vijaya Karnataka · ತುಮಕೂರು',
+      url: 'https://vijaykarnataka.com/news/tumakuru/articlelist/10780295.cms'
+    },
+    {
+      name: 'Google News · Live Tumakuru',
+      url: 'https://news.google.com/search?q=Tumakuru+OR+Tumkur&hl=en-IN&gl=IN&ceid=IN:en'
+    },
+    {
+      name: 'Deccan Chronicle · Tumakuru',
+      url: 'https://www.deccanchronicle.com/location/india/karnataka/tumakuru'
+    },
+    {
+      name: 'The Hindu · Karnataka',
+      url: 'https://www.thehindu.com/news/national/karnataka/'
+    },
+    {
+      name: 'Prajavani · ಪ್ರಜಾವಾಣಿ',
+      url: 'https://www.prajavani.net/district/tumakuru'
+    },
+    {
+      name: 'Deccan Herald ePaper',
+      url: 'https://epaper.deccanherald.com/'
+    },
+    {
+      name: 'District Portal · tumkur.nic.in',
+      url: 'https://tumkur.nic.in/en/'
+    }
+  ],
+
+  /* ------------------------------------------------------------------------
+     Tumakuru Instagram Pages & Local Reel Feeds
+     ------------------------------------------------------------------------ */
+  instagramPages: [
+    {
+      handle: '@prajashakthi_tv_kannada',
+      monogram: 'P',
+      focus: 'Breaking Kannada district news, civic alerts & ground reels',
+      url: 'https://www.instagram.com/prajashakthi_tv_kannada/'
+    },
+    {
+      handle: '@namma_tumakuru',
+      monogram: 'N',
+      focus: 'City life, local announcements, heritage & Tumakuru photography',
+      url: 'https://www.instagram.com/namma_tumakuru/'
+    },
+    {
+      handle: '@tumakuru_updates',
+      monogram: 'T',
+      focus: 'Fast local alerts, traffic updates, events & campus buzz',
+      url: 'https://www.instagram.com/tumakuru_updates/'
+    },
+    {
+      handle: '@tumakuru_times',
+      monogram: 'TT',
+      focus: 'Daily headlines, Smart City progress & district stories',
+      url: 'https://www.instagram.com/tumakuru_times/'
+    },
+    {
+      handle: '@tumakuru_foodies',
+      monogram: 'F',
+      focus: 'Thatte Idli trails, SS Puram cafes & street-food reels',
+      url: 'https://www.instagram.com/tumakuru_foodies/'
+    }
+  ],
+
+  instagramTags: [
+    { label: '#tumakuru', url: 'https://www.instagram.com/explore/tags/tumakuru/' },
+    { label: '#tumkur', url: 'https://www.instagram.com/explore/tags/tumkur/' },
+    { label: '#nammatumakuru', url: 'https://www.instagram.com/explore/tags/nammatumakuru/' },
+    { label: '#devarayanadurga', url: 'https://www.instagram.com/explore/tags/devarayanadurga/' },
+    { label: '#thatteidli', url: 'https://www.instagram.com/explore/tags/thatteidli/' }
+  ],
+
+  /* ------------------------------------------------------------------------
+     Explore Tumakuru — Verified Landmarks, Restaurants, Cafes & Shopping
+     ------------------------------------------------------------------------ */
+  places: [
+    /* --- LANDMARKS --- */
+    {
+      id: 'siddaganga-matha',
+      category: 'landmarks',
+      categoryLabel: 'Landmark',
+      name: 'Shree Siddaganga Matha',
+      area: 'Kyathasandra · 7 km from City',
+      signature: 'Trividha Dasoha · Spiritual & Educational Icon',
+      description:
+        'A revered Lingayat monastery founded in the 15th century, famed for providing free food, shelter, and education to thousands of students daily under a peaceful hillside backdrop.',
+      hours: '4:30 AM – 8:30 PM',
+      mapsQuery: 'Shree Siddaganga Mutt Tumakuru'
+    },
+    {
+      id: 'devarayanadurga',
+      category: 'landmarks',
+      categoryLabel: 'Landmark',
+      name: 'Devarayanadurga (DD Hills)',
+      area: '17 km E of Tumakuru',
+      signature: 'Yoga & Bhoga Narasimha Temples · Cloud Views',
+      description:
+        'Forested granite hill station at 3,940 ft with ancient Vijayanagara fort walls, twin Narasimha temples, scenic sunrise cliffs, and cool misty winding ghat roads.',
+      hours: '6:00 AM – 6:00 PM',
+      mapsQuery: 'Devarayanadurga Hills Tumakuru'
+    },
+    {
+      id: 'namada-chilume',
+      category: 'landmarks',
+      categoryLabel: 'Landmark',
+      name: 'Namada Chilume & Deer Park',
+      area: 'Foothills of DD Hills · 11 km',
+      signature: 'Perennial Rock Spring & Spotted Deer Reserve',
+      description:
+        'A serene forest spring emerging straight out of solid rock, mythologically linked to Lord Rama, paired with a shaded medicinal garden and family-friendly deer park.',
+      hours: '9:00 AM – 5:30 PM',
+      mapsQuery: 'Namada Chilume Tumakuru'
+    },
+    {
+      id: 'madhugiri-fort',
+      category: 'landmarks',
+      categoryLabel: 'Landmark',
+      name: 'Madhugiri Monolith Fort',
+      area: 'Madhugiri Taluk · 43 km NE',
+      signature: 'Asia’s 2nd Largest Single-Rock Monolith',
+      description:
+        'A dramatic sheer granite dome laced with historic stone fort gateways and steep rock-cut steps. Best climbed at dawn for panoramic Deccan plateau views.',
+      hours: '7:00 AM – 5:00 PM',
+      mapsQuery: 'Madhugiri Fort Karnataka'
+    },
+    {
+      id: 'mandaragiri',
+      category: 'landmarks',
+      categoryLabel: 'Landmark',
+      name: 'Mandaragiri Hill (Basadi Betta)',
+      area: 'Panditanahalli · 12 km S',
+      signature: 'Peacock-Feather Temple & 435-Step Jain Hill',
+      description:
+        'Home to the striking 81-ft Pinchi-shaped Guru Mandir at the base and centuries-old Jain basadis perched atop a quiet granite ridge overlooking Mydala Lake.',
+      hours: '7:00 AM – 6:30 PM',
+      mapsQuery: 'Mandaragiri Hill Basadi Betta Tumakuru'
+    },
+    {
+      id: 'jayamangali',
+      category: 'landmarks',
+      categoryLabel: 'Landmark',
+      name: 'Jayamangali Blackbuck Reserve',
+      area: 'Maidenahalli, Madhugiri',
+      signature: 'Open Grassland Wildlife & Birding',
+      description:
+        'Tumakuru’s tranquil grassland sanctuary protecting herds of blackbucks, Indian wolves, and seasonal migratory birds. Visit at sunrise or late afternoon.',
+      hours: '6:00 AM – 6:00 PM',
+      mapsQuery: 'Jayamangali Blackbuck Conservation Reserve'
+    },
+    {
+      id: 'amanikere-park',
+      category: 'landmarks',
+      categoryLabel: 'Landmark',
+      name: 'Amanikere Lake & Park',
+      area: 'Central Tumakuru',
+      signature: 'Evening Walkways & Lakeside Breeze',
+      description:
+        'The city’s revitalized urban lakeside promenade — ideal for sunrise joggers, families, and quiet sunset views right in the heart of Tumakuru.',
+      hours: '5:30 AM – 8:30 PM',
+      mapsQuery: 'Amanikere Park Tumakuru'
+    },
+    {
+      id: 'pavagada-solar',
+      category: 'landmarks',
+      categoryLabel: 'Landmark',
+      name: 'Pavagada Solar Park & Fort',
+      area: 'Pavagada Taluk · 98 km N',
+      signature: '13,000-Acre Solar Horizon & 7-Layer Fort',
+      description:
+        'Contrast futuristic clean-energy engineering at Shakti Sthala (one of the world’s largest solar parks) with the ancient stone ramparts of Pavagada Fort nearby.',
+      hours: 'Daytime visits',
+      mapsQuery: 'Pavagada Fort Karnataka'
+    },
+
+    /* --- RESTAURANTS --- */
+    {
+      id: 'pavithra-idli',
+      category: 'restaurants',
+      categoryLabel: 'Restaurant',
+      name: 'Pavithra Idli Hotel',
+      area: 'Kyathasandra · NH-48',
+      signature: 'Iconic Kyathasandra Thatte Idli & Butter',
+      description:
+        'A Tumakuru pilgrimage for food lovers — cloud-soft plate-sized thatte idlis topped with fresh white butter, fiery red chutney, crisp vadas, and strong filter coffee.',
+      hours: '6:00 AM – 10:00 PM',
+      mapsQuery: 'Pavithra Idli Hotel Kyathasandra Tumakuru'
+    },
+    {
+      id: 'nanjundappa-idli',
+      category: 'restaurants',
+      categoryLabel: 'Restaurant',
+      name: 'Nanjundappa Idli Hotel (Vijaya Coffee)',
+      area: 'MG Road · Since 1979',
+      signature: 'Heritage Morning Idli & Brass-Tumbler Coffee',
+      description:
+        'A beloved old-town Tumakuru institution tucked behind Police Samudaya Bhavana, serving classic morning tiffin and aromatic filter coffee for over four decades.',
+      hours: '6:00 AM – 11:30 AM',
+      mapsQuery: 'Nanjundappa Idli Hotel Vijaya Coffee Centre Tumakuru'
+    },
+    {
+      id: 'the-hut',
+      category: 'restaurants',
+      categoryLabel: 'Restaurant',
+      name: 'The Hut',
+      area: '2nd Cross, MG Road',
+      signature: 'Family Multi-Cuisine Dining Favorite',
+      description:
+        'One of Tumakuru’s highest-reviewed sit-down restaurants, popular for family dinners, North & South Indian platters, and warm attentive service.',
+      hours: '12:00 PM – 4:00 PM · 6:00 PM – 10:30 PM',
+      mapsQuery: 'The Hut MG Road Tumakuru'
+    },
+    {
+      id: 'vilasi-delight',
+      category: 'restaurants',
+      categoryLabel: 'Restaurant',
+      name: 'Vilasi Delight Veg Restaurant',
+      area: 'MG Road · Behind Krishna Theater',
+      signature: 'Pure Veg Thalis, Dosas & Dal Khichdi',
+      description:
+        'Consistently packed neighborhood vegetarian staple prized for crisp masala dosas, comforting North Indian curries, and clean family seating.',
+      hours: '9:00 AM – 10:30 PM',
+      mapsQuery: 'Vilasi Delight MG Road Tumakuru'
+    },
+    {
+      id: 'olumbus',
+      category: 'restaurants',
+      categoryLabel: 'Restaurant',
+      name: 'Olumbus Restaurant',
+      area: 'BH Road · Bheemasandra',
+      signature: 'Contemporary Multi-Cuisine & Late Dining',
+      description:
+        'Spacious highway-edge dining destination on BH Road praised for biryanis, tandoor starters, and generous family-friendly ambiance open till midnight.',
+      hours: '8:00 AM – 12:00 AM',
+      mapsQuery: 'Olumbus Restaurant BH Road Tumakuru'
+    },
+    {
+      id: 'sgs-gundu-palav',
+      category: 'restaurants',
+      categoryLabel: 'Restaurant',
+      name: 'SGS Nonveg Gundu Palav',
+      area: 'BH Road · Vidyanagar',
+      signature: 'Authentic Donne-Style Gundu Palav',
+      description:
+        'Go-to spot in Tumakuru for aromatic Karnataka-style green masala mutton and chicken gundu palav paired with pepper chops and leg soup.',
+      hours: '10:00 AM – 10:30 PM',
+      mapsQuery: 'SGS Nonveg Gundu Palav Tumakuru'
+    },
+    {
+      id: 'hoysala-food-court',
+      category: 'restaurants',
+      categoryLabel: 'Restaurant',
+      name: 'Hoysala Food Court',
+      area: 'SP Office Road · Vidyanagar',
+      signature: 'All-Day South Indian Tiffin & Meals',
+      description:
+        'Reliable, bustling city-center food court favored by students, commuters, and families for hot breakfast dosas, South Indian meals, and evening snacks.',
+      hours: '7:00 AM – 10:30 PM',
+      mapsQuery: 'Hoysala Food Court Tumakuru'
+    },
+
+    /* --- CAFES --- */
+    {
+      id: 'cafe-four-pier',
+      category: 'cafes',
+      categoryLabel: 'Cafe',
+      name: 'Cafe Four Pier',
+      area: '32nd Cross, SIT Main Road',
+      signature: 'Minimalist Vibe · Cold Brew & Artisanal Bites',
+      description:
+        'A top-rated student and creative hangout off SIT Main Road with calm interiors, specialty iced coffees, waffles, and wood-fired snacks.',
+      hours: '11:00 AM – 10:00 PM',
+      mapsQuery: 'Cafe Four Pier SIT Main Road Tumakuru'
+    },
+    {
+      id: 'hashtag-cafe',
+      category: 'cafes',
+      categoryLabel: 'Cafe',
+      name: 'Hashtag Cafe',
+      area: '3rd Cross, BH Road · Opp. University',
+      signature: 'Board Games, Shakes & Campus Hangout',
+      description:
+        'One of Tumakuru’s most popular youth cafes right opposite Tumkur University — relaxed seating, pastas, burgers, and unhurried conversations over chess and ludo.',
+      hours: '10:00 AM – 10:00 PM',
+      mapsQuery: 'Hashtag Cafe BH Road Tumakuru'
+    },
+    {
+      id: 'bakeoholic',
+      category: 'cafes',
+      categoryLabel: 'Cafe',
+      name: 'Bakeoholic Cafe',
+      area: '3rd Cross, MG Road',
+      signature: 'Fresh Pastries, Brownies & Cappuccinos',
+      description:
+        'Cozy neighborhood bakery-cafe known across Tumakuru for custom cakes, warm cheesecakes, savory puffs, and well-pulled espresso drinks.',
+      hours: '10:30 AM – 9:30 PM',
+      mapsQuery: 'Bakeoholic Cafe MG Road Tumakuru'
+    },
+    {
+      id: 'not-cafe-ruchi',
+      category: 'cafes',
+      categoryLabel: 'Cafe',
+      name: 'NOT Cafe Tumakuru Ruchi',
+      area: '3rd Cross, SS Puram',
+      signature: 'Local Flavors Meets Cozy Lounge',
+      description:
+        'An inviting SS Puram gem blending breezy contemporary cafe seating with quick bites, teas, and warm Tumakuru hospitality.',
+      hours: '12:00 PM – 9:30 PM',
+      mapsQuery: 'NOT Cafe Tumakuru Ruchi SS Puram'
+    },
+    {
+      id: 'desi-cafe',
+      category: 'cafes',
+      categoryLabel: 'Cafe',
+      name: 'Desi Café Khaana-Paana',
+      area: 'SIT Main Road · Ashok Nagar',
+      signature: 'Kulhad Chai, Sandwiches & Fusion Plates',
+      description:
+        'Vibrant evening hangout near Siddeshwara Convention Hall serving spiced kulhad chai, loaded fries, and comforting desi-style cafe snacks.',
+      hours: '11:30 AM – 9:30 PM',
+      mapsQuery: 'Desi Cafe Khaana Paana SIT Main Road Tumakuru'
+    },
+    {
+      id: 'bayars-canteen',
+      category: 'cafes',
+      categoryLabel: 'Cafe',
+      name: 'Bayars Canteen & Filter Coffee',
+      area: 'BH Road · Ashok Nagar',
+      signature: 'Classic Chikmagalur-Roast Filter Kaapi',
+      description:
+        'No-frills heritage coffee counter for purists craving freshly ground decoction filter coffee and crisp afternoon snacks.',
+      hours: '7:00 AM – 8:30 PM',
+      mapsQuery: 'Bayars Canteen BH Road Tumakuru'
+    },
+
+    /* --- SHOPPING --- */
+    {
+      id: 'shankar-mall',
+      category: 'shopping',
+      categoryLabel: 'Shopping',
+      name: 'Shankar Mall',
+      area: 'Sira Road · Tumakuru',
+      signature: 'Apparel, Electronics & Family Retail',
+      description:
+        'Tumakuru’s prominent multi-level shopping complex on Sira Road bringing branded apparel, accessories, and convenient family shopping under one roof.',
+      hours: '10:00 AM – 9:30 PM',
+      mapsQuery: 'Shankar Mall Sira Road Tumakuru'
+    },
+    {
+      id: 'mg-road-maruthi-plaza',
+      category: 'shopping',
+      categoryLabel: 'Shopping',
+      name: 'MG Road & Maruthi Plaza',
+      area: 'MG Road · Gandhi Nagar',
+      signature: 'High-Street Fashion, Jewellery & Textiles',
+      description:
+        'The classic walkable retail spine of Tumakuru — lined with silk emporiums, footwear showrooms, bookstores, Maruthi Plaza, and heritage sweet shops.',
+      hours: '10:30 AM – 9:30 PM',
+      mapsQuery: 'MG Road Maruthi Plaza Tumakuru'
+    },
+    {
+      id: 'bh-road-corridor',
+      category: 'shopping',
+      categoryLabel: 'Shopping',
+      name: 'BH Road Retail Corridor',
+      area: 'Bengaluru–Honnavar Highway',
+      signature: 'National Apparel Brands, Tech & Lifestyle',
+      description:
+        'Tumakuru’s modern commercial avenue featuring national fashion showrooms, Raymond & ethnic wear, mobile flagship stores, and Atavi Siddeshwara Complex.',
+      hours: '10:00 AM – 9:30 PM',
+      mapsQuery: 'BH Road Shopping Tumakuru'
+    },
+    {
+      id: 'mandipet-market',
+      category: 'shopping',
+      categoryLabel: 'Shopping',
+      name: 'Mandipet & Tumkur Market',
+      area: 'Old Town · Mandipet',
+      signature: 'Fresh Spices, Copra, Flowers & Local Produce',
+      description:
+        'The bustling sensory heart of old Tumakuru — head here early morning for jasmine garlands, Tiptur coconuts, dry chillies, brassware, and seasonal mangoes.',
+      hours: '6:00 AM – 8:30 PM',
+      mapsQuery: 'Tumkur Market Mandipet Tumakuru'
+    },
+    {
+      id: 'sit-ss-puram',
+      category: 'shopping',
+      categoryLabel: 'Shopping',
+      name: 'SIT Extension & SS Puram Strip',
+      area: 'SIT Main Road · SS Puram',
+      signature: 'Boutiques, Bakeries & Everyday Essentials',
+      description:
+        'Leafy, walkable residential-retail neighborhood packed with curated clothing boutiques, artisan bakeries, bookstores, and evening street snacks.',
+      hours: '10:00 AM – 9:30 PM',
+      mapsQuery: 'SIT Main Road SS Puram Tumakuru'
+    }
+  ]
+};
