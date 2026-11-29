@@ -1,11 +1,16 @@
 /* ==========================================================================
    TUMAKURU — Main Application Controller
-   Happenings, Explore Filter/Search, IST Clock, Theme & Scrollspy
+   Happenings, Commute, Calendar, Explore, Weekend Trails,
+   Utilities Drawer, Offline PWA Service Worker, IST Clock & Scrollspy
    ========================================================================== */
 
 (function () {
   let activeCategory = 'all';
   let searchQuery = '';
+
+  function t(key, fallback) {
+    return window.TUMAKURU_I18N ? window.TUMAKURU_I18N.t(key) : fallback;
+  }
 
   function renderHappenings() {
     const grid = document.getElementById('pulse-grid');
@@ -36,10 +41,105 @@
       .join('');
   }
 
+  function renderCommute() {
+    const grid = document.getElementById('commute-grid');
+    if (!grid) return;
+
+    grid.innerHTML = window.TUMAKURU_DATA.commute
+      .map(
+        (c) => `
+        <article class="commute-card">
+          <div>
+            <div class="pulse-meta">
+              <span class="pulse-tag">${c.mode}</span>
+              <span class="tnum">${c.duration}</span>
+            </div>
+            <h3 style="margin-top:8px">${c.title}</h3>
+            <p style="margin-top:6px">${c.details}</p>
+            <div class="commute-pills">
+              ${c.highlights.map((tag) => `<span class="meta-pill">${tag}</span>`).join('')}
+            </div>
+          </div>
+          <div class="commute-actions">
+            ${c.actions
+              .map(
+                (a) => `
+                <a class="maps-pill" href="${a.url}" target="_blank" rel="noopener noreferrer">
+                  ${a.label}
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+                </a>
+              `
+              )
+              .join('')}
+          </div>
+        </article>
+      `
+      )
+      .join('');
+  }
+
+  function renderEvents() {
+    const strip = document.getElementById('events-grid');
+    if (!strip) return;
+
+    strip.innerHTML = window.TUMAKURU_DATA.events
+      .map(
+        (ev) => `
+        <article class="event-card">
+          <div class="event-window tnum">${ev.window}</div>
+          <div class="event-type">${ev.type}</div>
+          <h3 class="event-name">${ev.name}</h3>
+          <div class="event-place">${ev.place}</div>
+          <p class="event-note">${ev.note}</p>
+        </article>
+      `
+      )
+      .join('');
+  }
+
+  function renderTrails() {
+    const grid = document.getElementById('trails-grid');
+    if (!grid) return;
+    const routeBtnLabel = t('openRouteBtn', 'Open Multi-Stop Route');
+
+    grid.innerHTML = window.TUMAKURU_DATA.trails
+      .map(
+        (tr) => `
+        <article class="trail-card">
+          <div>
+            <div class="pulse-meta">
+              <span class="pulse-tag">${tr.duration}</span>
+              <span class="tnum">${tr.bestStart}</span>
+            </div>
+            <h3 class="trail-title">${tr.title}</h3>
+            <p class="trail-desc">${tr.description}</p>
+            <div class="trail-stops" aria-label="Route stops">
+              ${tr.stops
+                .map((s, idx) =>
+                  idx < tr.stops.length - 1
+                    ? `<span class="trail-stop">${s}</span><span class="trail-arrow" aria-hidden="true">→</span>`
+                    : `<span class="trail-stop">${s}</span>`
+                )
+                .join('')}
+            </div>
+          </div>
+          <div class="trail-foot">
+            <a class="btn btn-secondary" href="${tr.routeUrl}" target="_blank" rel="noopener noreferrer" style="width:100%">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="19" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="3"/></svg>
+              <span>${routeBtnLabel}</span>
+            </a>
+          </div>
+        </article>
+      `
+      )
+      .join('');
+  }
+
   function renderPlaces() {
     const grid = document.getElementById('places-grid');
     if (!grid) return;
 
+    const dirLabel = t('directions', 'Directions');
     const q = searchQuery.trim().toLowerCase();
     const filtered = window.TUMAKURU_DATA.places.filter((p) => {
       const catMatch = activeCategory === 'all' || p.category === activeCategory;
@@ -81,13 +181,74 @@
               <span>${p.hours}</span>
               <a class="maps-pill" href="${mapsUrl}" target="_blank" rel="noopener noreferrer">
                 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
-                Directions
+                ${dirLabel}
               </a>
             </div>
           </article>
         `;
       })
       .join('');
+  }
+
+  function renderUtilitiesDrawer() {
+    const data = window.TUMAKURU_DATA.utilities;
+    const renderGroup = (elId, items) => {
+      const container = document.getElementById(elId);
+      if (!container) return;
+      container.innerHTML = items
+        .map((item) => {
+          const attrs = item.external ? 'target="_blank" rel="noopener noreferrer"' : '';
+          return `
+            <div class="util-row">
+              <div style="min-width:0">
+                <div class="util-name">${item.name}</div>
+                <div class="util-meta">${item.meta}</div>
+              </div>
+              <a class="maps-pill" href="${item.href}" ${attrs}>${item.actionLabel}</a>
+            </div>
+          `;
+        })
+        .join('');
+    };
+
+    renderGroup('util-emergency-list', data.emergency);
+    renderGroup('util-hospitals-list', data.hospitals);
+    renderGroup('util-campuses-list', data.campusesAndMovies);
+  }
+
+  function initUtilitiesDrawer() {
+    const backdrop = document.getElementById('utilities-backdrop');
+    const drawer = document.getElementById('utilities-drawer');
+    const closeBtn = document.getElementById('utilities-close-btn');
+    if (!backdrop || !drawer) return;
+
+    function openDrawer() {
+      backdrop.hidden = false;
+      requestAnimationFrame(() => backdrop.classList.add('is-open'));
+      document.body.style.overflow = 'hidden';
+      closeBtn?.focus();
+    }
+
+    function closeDrawer() {
+      backdrop.classList.remove('is-open');
+      document.body.style.overflow = '';
+      setTimeout(() => {
+        backdrop.hidden = true;
+      }, 220);
+    }
+
+    document.querySelectorAll('[data-open-utilities]').forEach((btn) => {
+      btn.addEventListener('click', openDrawer);
+    });
+
+    closeBtn?.addEventListener('click', closeDrawer);
+    backdrop.addEventListener('click', (e) => {
+      if (e.target === backdrop) closeDrawer();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !backdrop.hidden) closeDrawer();
+    });
   }
 
   function initExploreControls() {
@@ -109,7 +270,6 @@
       });
     }
 
-    // Banner quick-jump buttons
     document.getElementById('jump-food-btn')?.addEventListener('click', () => {
       document.querySelector('[data-place-cat="restaurants"]')?.click();
       document.getElementById('places-grid')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
@@ -170,8 +330,22 @@
     });
   }
 
+  function initOfflineAndPwa() {
+    const banner = document.getElementById('offline-banner');
+    function syncOnlineState() {
+      if (!banner) return;
+      banner.hidden = navigator.onLine;
+    }
+    window.addEventListener('online', syncOnlineState);
+    window.addEventListener('offline', syncOnlineState);
+    syncOnlineState();
+
+    if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    }
+  }
+
   function initScrollAndReveal() {
-    // Subtle reveal on scroll
     const reveals = document.querySelectorAll('.reveal');
     if ('IntersectionObserver' in window) {
       const revObs = new IntersectionObserver(
@@ -190,7 +364,6 @@
       reveals.forEach((el) => el.classList.add('is-visible'));
     }
 
-    // Active section scrollspy for both desktop nav & mobile bottom bar
     const sections = ['pulse', 'weather', 'map', 'explore', 'news']
       .map((id) => document.getElementById(id))
       .filter(Boolean);
@@ -222,8 +395,19 @@
     initTheme();
     startIstClock();
     renderHappenings();
+    renderCommute();
+    renderEvents();
+    renderTrails();
     renderPlaces();
+    renderUtilitiesDrawer();
+    initUtilitiesDrawer();
     initExploreControls();
+    initOfflineAndPwa();
     initScrollAndReveal();
+
+    window.addEventListener('tumakuru:langchange', () => {
+      renderPlaces();
+      renderTrails();
+    });
   });
 })();

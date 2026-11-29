@@ -755,5 +755,239 @@ window.TUMAKURU_DATA = {
       hours: '10:00 AM – 9:30 PM',
       mapsQuery: 'SIT Main Road SS Puram Tumakuru'
     }
-  ]
+  ],
+
+  /* ------------------------------------------------------------------------
+     Bengaluru ↔ Tumakuru Commute Quick-Cards
+     ------------------------------------------------------------------------ */
+  commute: [
+    {
+      mode: 'SWR Rail · TK ↔ YPR / SBC',
+      duration: '1h 10m – 1h 35m',
+      title: 'Tumakuru Junction Trains',
+      details:
+        'Frequent MEMU commuter locals plus Siddaganga Intercity, Jan Shatabdi, Golgumbaz & Rani Chennamma Express directly into Yesvantpur (YPR) & KSR Bengaluru (SBC).',
+      highlights: ['Station Code: TK', 'Peak MEMU & Intercity', 'Direct Metro link at YPR'],
+      actions: [
+        {
+          label: 'Live TK → SBC Trains',
+          url: 'https://www.google.com/search?q=Tumakuru+TK+to+Bengaluru+SBC+live+trains+today'
+        },
+        {
+          label: 'Live SBC → TK Trains',
+          url: 'https://www.google.com/search?q=Bengaluru+SBC+to+Tumakuru+TK+live+trains+today'
+        }
+      ]
+    },
+    {
+      mode: 'NH-48 Highway · 70 km',
+      duration: '1h 20m – 1h 55m',
+      title: 'Live NH-48 Road & Toll Traffic',
+      details:
+        'Six-lane Bengaluru–Tumakuru highway via Kyathasandra, Dabaspet, Nelamangala & Peenya. Check real-time congestion before leaving during weekday mornings or Sunday evenings.',
+      highlights: ['Via Nelamangala & Peenya', 'Madavara Metro Park & Ride', 'Kyathasandra Entry'],
+      actions: [
+        {
+          label: 'Traffic to Bengaluru',
+          url: 'https://www.google.com/maps/dir/?api=1&origin=Tumakuru,+Karnataka&destination=Yesvantpur,+Bengaluru&travelmode=driving'
+        },
+        {
+          label: 'Traffic to Tumakuru',
+          url: 'https://www.google.com/maps/dir/?api=1&origin=Yesvantpur,+Bengaluru&destination=Tumakuru,+Karnataka&travelmode=driving'
+        }
+      ]
+    },
+    {
+      mode: 'KSRTC · Sarige & Airavat',
+      duration: 'Every 10–15 min',
+      title: 'Tumakuru KSRTC Bus Stand',
+      details:
+        'Non-stop Rajahamsa, Karnataka Sarige, and Airavat buses depart continuously for Kempegowda Bus Station (Majestic), Peenya, Mysuru, Hassan, and Shivamogga.',
+      highlights: ['Frequent Non-Stop to Majestic', 'Direct Airport Flybus links', '24×7 Regional Hub'],
+      actions: [
+        {
+          label: 'KSRTC Booking',
+          url: 'https://ksrtc.in/'
+        },
+        {
+          label: 'Bus Stand Directions',
+          url: 'https://www.google.com/maps/search/?api=1&query=Tumakuru+KSRTC+Bus+Stand'
+        }
+      ]
+    }
+  ],
+
+  /* ------------------------------------------------------------------------
+     District Events, Jatras & Seasonal Calendar
+     ------------------------------------------------------------------------ */
+  events: [
+    {
+      window: 'Nov – Feb',
+      type: 'Trek & Mist Season',
+      name: 'Cloud-Inversion Mornings at DD Hills & Madhugiri',
+      place: 'Devarayanadurga · Madhugiri · Siddara Betta',
+      note: 'Crisp 15–18°C dawns bring valley mist and comfortable rock-climbing temperatures before 9 AM.'
+    },
+    {
+      window: 'Feb – Mar',
+      type: 'Annual Heritage Fair',
+      name: 'Shree Siddaganga Jatra Mahotsava',
+      place: 'Siddaganga Kshetra · Kyathasandra',
+      note: 'Tumakuru’s grandest annual gathering featuring cultural processions, cattle fair, and mass Dasoha.'
+    },
+    {
+      window: 'Mar – Apr',
+      type: 'Temple Car Festival',
+      name: 'Devarayanadurga Narasimha Brahmotsava',
+      place: 'Bhoga & Yoga Narasimha Temples · DD Hills',
+      note: 'Centuries-old hillside festival with illuminated temple shrines, Rathotsava, and folk performances.'
+    },
+    {
+      window: 'Feb – Jul',
+      type: 'Wildlife Window',
+      name: 'Kaggaladu Painted Stork Nesting Season',
+      place: 'Kaggaladu Village · Sira Taluk',
+      note: 'Hundreds of migratory painted storks and grey herons nest across ancient village tamarind trees.'
+    },
+    {
+      window: 'Fridays & Oct',
+      type: 'Pilgrimage',
+      name: 'Goravanahalli Mahalakshmi Special Darshan & Navaratri',
+      place: 'Goravanahalli · Koratagere Taluk',
+      note: 'Peak devotional gatherings every Friday and throughout Dasara/Navaratri celebrations.'
+    },
+    {
+      window: 'Mar – May',
+      type: 'Campus & Culture',
+      name: 'SIT Halcyon & Tumakuru College Fest Season',
+      place: 'SIT Main Road · Tumkur University',
+      note: 'Annual inter-collegiate arts, music, and tech showcases energizing Tumakuru’s student belt.'
+    }
+  ],
+
+  /* ------------------------------------------------------------------------
+     Curated Weekend Trails with One-Tap Multi-Stop Google Maps Routes
+     ------------------------------------------------------------------------ */
+  trails: [
+    {
+      duration: 'Half Day · ~45 km Loop',
+      bestStart: 'Start 6:30 AM',
+      title: 'Thatte Idli, Matha & DD Hills Mist',
+      description:
+        'Classic Tumakuru morning: buttery Kyathasandra thatte idli, peaceful darshan at Siddaganga Matha, forest springs at Namada Chilume, and hilltop views at Devarayanadurga.',
+      stops: ['Pavithra Idli Hotel', 'Siddaganga Matha', 'Namada Chilume', 'Devarayanadurga Hills'],
+      routeUrl:
+        'https://www.google.com/maps/dir/?api=1&origin=Pavithra+Idli+Hotel,+Kyathasandra,+Tumakuru&destination=Devarayanadurga+Hills,+Karnataka&waypoints=Shree+Siddaganga+Mutt,+Tumakuru|Namada+Chilume,+Tumakuru&travelmode=driving'
+    },
+    {
+      duration: 'Half Day · ~120 km Loop',
+      bestStart: 'Start 5:30 AM',
+      title: 'Madhugiri Monolith & Blackbuck Plains',
+      description:
+        'Beat the sun climbing Asia’s second-largest granite monolith fort at Madhugiri, then cruise north to spot blackbuck herds across the golden grasslands of Jayamangali.',
+      stops: ['Tumakuru City', 'Madhugiri Fort Trek', 'Jayamangali Blackbuck Reserve'],
+      routeUrl:
+        'https://www.google.com/maps/dir/?api=1&origin=Tumakuru,+Karnataka&destination=Jayamangali+Blackbuck+Conservation+Reserve,+Karnataka&waypoints=Madhugiri+Fort,+Karnataka&travelmode=driving'
+    },
+    {
+      duration: 'Full Day · ~175 km Loop',
+      bestStart: 'Start 7:00 AM',
+      title: 'Kalpataru Coconut & Hoysala Heritage Loop',
+      description:
+        'Drive through endless coconut palms via Gubbi to Tiptur’s famous copra belt, admire 13th-century Hoysala carvings at Aralaguppe, and return via quiet Turuvekere.',
+      stops: ['Gubbi', 'Aralaguppe Chennakeshava', 'Tiptur Copra Town', 'Turuvekere Temples'],
+      routeUrl:
+        'https://www.google.com/maps/dir/?api=1&origin=Tumakuru,+Karnataka&destination=Turuvekere,+Karnataka&waypoints=Gubbi,+Karnataka|Aralaguppe+Chennakeshava+Temple,+Karnataka|Tiptur,+Karnataka&travelmode=driving'
+    },
+    {
+      duration: 'Full Day · ~215 km Loop',
+      bestStart: 'Start 6:30 AM',
+      title: 'Sira Heritage, Storks & Pavagada Solar Horizon',
+      description:
+        'Follow NH-48 north to Sira’s historic fort and Kaggaladu’s painted storks before crossing into Pavagada exclave for its seven-layer fort and vast solar park.',
+      stops: ['Sira Fort', 'Kaggaladu Bird Sanctuary', 'Pavagada Fort', 'Pavagada Solar Park'],
+      routeUrl:
+        'https://www.google.com/maps/dir/?api=1&origin=Tumakuru,+Karnataka&destination=Pavagada+Solar+Park,+Karnataka&waypoints=Sira+Fort,+Karnataka|Kaggaladu+Bird+Sanctuary,+Karnataka|Pavagada+Fort,+Karnataka&travelmode=driving'
+    }
+  ],
+
+  /* ------------------------------------------------------------------------
+     Essential City Utilities, Emergency Helplines, Hospitals & Campuses
+     ------------------------------------------------------------------------ */
+  utilities: {
+    emergency: [
+      {
+        name: 'Police & Emergency (ERSS)',
+        meta: '24×7 Karnataka Emergency Response',
+        actionLabel: 'Call 112',
+        href: 'tel:112'
+      },
+      {
+        name: 'Ambulance (Arogya Kavacha)',
+        meta: 'Free 24×7 Medical Emergency',
+        actionLabel: 'Call 108',
+        href: 'tel:108'
+      },
+      {
+        name: 'BESCOM Power Helpline',
+        meta: 'Tumakuru Electricity Outages & Faults',
+        actionLabel: 'Call 1912',
+        href: 'tel:1912'
+      },
+      {
+        name: 'Tumakuru District & Civic Portal',
+        meta: 'Official notices, revenue & Smart City links',
+        actionLabel: 'Open Portal',
+        href: 'https://tumkur.nic.in/en/public-utilities/',
+        external: true
+      }
+    ],
+    hospitals: [
+      {
+        name: 'Tumakuru District Government Hospital',
+        meta: 'BH Road · 24×7 Trauma & General Care',
+        actionLabel: 'Directions',
+        href: 'https://www.google.com/maps/search/?api=1&query=District+Hospital+Tumakuru',
+        external: true
+      },
+      {
+        name: 'Siddaganga Medical College & Hospital',
+        meta: 'BH Road · Multi-Specialty Tertiary Care',
+        actionLabel: 'Directions',
+        href: 'https://www.google.com/maps/search/?api=1&query=Siddaganga+Hospital+Tumakuru',
+        external: true
+      },
+      {
+        name: 'Shridevi Institute of Medical Sciences',
+        meta: 'Sira Road · NH-48 Emergency & Specialty',
+        actionLabel: 'Directions',
+        href: 'https://www.google.com/maps/search/?api=1&query=Shridevi+Hospital+Sira+Road+Tumakuru',
+        external: true
+      }
+    ],
+    campusesAndMovies: [
+      {
+        name: 'Siddaganga Institute of Technology (SIT)',
+        meta: 'BH Road · Premier Engineering Campus',
+        actionLabel: 'Website',
+        href: 'https://www.sit.ac.in/',
+        external: true
+      },
+      {
+        name: 'Tumkur University',
+        meta: 'BH Road · Vishwavidyanilaya Campus',
+        actionLabel: 'Website',
+        href: 'https://tumkuruniversity.ac.in/',
+        external: true
+      },
+      {
+        name: 'Tumakuru Cinema Showtimes',
+        meta: 'Gayatri, Krishna, Maruthi & City Screens',
+        actionLabel: 'BookMyShow',
+        href: 'https://in.bookmyshow.com/explore/movies-tumakuru',
+        external: true
+      }
+    ]
+  }
 };
+

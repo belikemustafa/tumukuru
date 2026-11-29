@@ -1815,3 +1815,411 @@ button {
     justify-content: space-between;
   }
 }
+
+/* ==========================================================================
+   V2 Additions — Bilingual Toggle, Offline Banner, Commute, Calendar,
+   Weekend Trails & Slide-Up Utilities Drawer
+   ========================================================================== */
+
+body.is-kn {
+  font-family: var(--font-kn), var(--font-sans);
+}
+
+body.is-kn .section-title,
+body.is-kn .hero h1 {
+  font-family: var(--font-kn), var(--font-display);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.lang-btn {
+  height: 36px;
+  padding: 0 12px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--ink);
+  transition: background-color 0.2s var(--ease), border-color 0.2s var(--ease);
+}
+
+.lang-btn:hover {
+  background: var(--accent-soft);
+  border-color: var(--border-strong);
+}
+
+.offline-banner {
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-align: center;
+  padding: 8px 16px;
+}
+
+.sub-section-block {
+  margin-top: 32px;
+}
+
+.sub-section-head {
+  margin-bottom: 16px;
+}
+
+.sub-section-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 4vw, 2rem);
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+}
+
+body.is-kn .sub-section-title {
+  font-family: var(--font-kn), var(--font-display);
+  font-weight: 600;
+}
+
+/* Commute Cards */
+.commute-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+}
+
+.commute-card {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+  box-shadow: var(--shadow-sm);
+}
+
+.commute-card h3 {
+  font-size: 1.04rem;
+  font-weight: 700;
+}
+
+.commute-card p {
+  font-size: 0.87rem;
+  color: var(--ink-secondary);
+  line-height: 1.5;
+}
+
+.commute-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.meta-pill {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--ink-secondary);
+  background: var(--bg-subtle);
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+}
+
+.commute-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+}
+
+/* Seasonal Events & Jatras Calendar */
+.events-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+}
+
+.event-card {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 16px 18px;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.event-window {
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--warm);
+}
+
+.event-type {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.event-name {
+  font-size: 0.98rem;
+  font-weight: 700;
+  line-height: 1.35;
+  margin-top: 2px;
+}
+
+.event-place {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+}
+
+.event-note {
+  font-size: 0.84rem;
+  color: var(--ink-secondary);
+  line-height: 1.5;
+  margin-top: 2px;
+}
+
+/* Multi-Stop Weekend Trails */
+.trails-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+}
+
+.trail-card {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+  box-shadow: var(--shadow-sm);
+}
+
+.trail-title {
+  font-size: 1.08rem;
+  font-weight: 700;
+  margin-top: 8px;
+}
+
+.trail-desc {
+  font-size: 0.87rem;
+  color: var(--ink-secondary);
+  line-height: 1.52;
+  margin-top: 6px;
+}
+
+.trail-stops {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-top: 12px;
+}
+
+.trail-stop {
+  font-size: 0.75rem;
+  font-weight: 600;
+  background: var(--bg-subtle);
+  color: var(--ink);
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+}
+
+.trail-arrow {
+  font-size: 0.75rem;
+  color: var(--ink-muted);
+}
+
+.trail-foot {
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+}
+
+/* News Wire Language Filter Controls */
+.wire-controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+/* Slide-Up Utilities & Helplines Drawer */
+.drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: rgba(14, 18, 15, 0.56);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.22s var(--ease);
+}
+
+.drawer-backdrop[hidden] {
+  display: none;
+}
+
+.drawer-backdrop.is-open {
+  opacity: 1;
+}
+
+.utilities-drawer {
+  width: 100%;
+  max-width: 620px;
+  max-height: 86vh;
+  overflow-y: auto;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-strong);
+  border-radius: 24px 24px 0 0;
+  padding: 20px 20px calc(24px + env(safe-area-inset-bottom, 0px));
+  box-shadow: var(--shadow-lg);
+  transform: translateY(28px);
+  transition: transform 0.25s var(--ease);
+}
+
+.drawer-backdrop.is-open .utilities-drawer {
+  transform: translateY(0);
+}
+
+.drawer-handle {
+  width: 40px;
+  height: 4px;
+  border-radius: 99px;
+  background: var(--border-strong);
+  margin: 0 auto 14px;
+}
+
+.drawer-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--border);
+}
+
+.util-group {
+  margin-top: 18px;
+}
+
+.util-group-title {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: var(--accent);
+  margin-bottom: 10px;
+}
+
+.util-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.util-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 11px 14px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-subtle);
+}
+
+.util-name {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.util-meta {
+  font-size: 0.76rem;
+  color: var(--ink-secondary);
+}
+
+@media (min-width: 680px) {
+  .events-grid,
+  .trails-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .drawer-backdrop {
+    align-items: center;
+    padding: 24px;
+  }
+
+  .utilities-drawer {
+    border-radius: 24px;
+    padding: 24px 26px;
+  }
+
+  .drawer-handle {
+    display: none;
+  }
+}
+
+@media (min-width: 960px) {
+  .commute-grid,
+  .events-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* Mobile header & drawer micro-polish for 360px–460px phones */
+.header-weather-chip,
+.util-row .maps-pill {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.icon-btn,
+.lang-btn {
+  flex-shrink: 0;
+}
+
+@media (max-width: 460px) {
+  .brand-kn {
+    display: none;
+  }
+
+  .header-inner {
+    gap: 8px;
+  }
+
+  .header-actions {
+    gap: 6px;
+  }
+
+  .header-weather-chip {
+    padding: 5px 9px;
+    font-size: 0.76rem;
+  }
+
+  .lang-btn {
+    height: 34px;
+    padding: 0 10px;
+    font-size: 0.74rem;
+  }
+
+  .icon-btn {
+    width: 34px;
+    height: 34px;
+  }
+}
+
+
