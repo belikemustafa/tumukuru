@@ -128,7 +128,18 @@
       commuteSummary: 'Trains · NH-48 Traffic · KSRTC',
       eventsSummary: '6 seasonal highlights',
       trailsSummary: '4 multi-stop Google Maps loops',
-      desksSummary: '7 Kannada & English portals'
+      desksSummary: '7 Kannada & English portals',
+      infoKicker: 'District Profile & Key Facts',
+      infoTitle: 'General Information',
+      infoMore: 'All official district facts (Area, RTO, PINs & History)',
+      infoLess: 'Hide district facts',
+      layerTaluks: 'All Taluks',
+      layerPolice: 'Police',
+      layerHospitals: 'Hospitals',
+      layerStadiums: 'Stadiums',
+      layerImportant: 'Important Places',
+      viewOnStreetBtn: 'Locate on Street Map',
+      utilCivic: 'Civic, Power, Travel & District Offices'
     },
 
     kn: {
@@ -237,7 +248,8 @@
       utilKicker: 'ತುರ್ತು ಮತ್ತು ನಾಗರಿಕ ಸೇವೆಗಳು',
       utilTitle: 'ತುಮಕೂರು ಅಗತ್ಯ ಸೇವೆಗಳು',
       utilSub: 'ಪೊಲೀಸ್, ಬೆಸ್ಕಾಂ, ಪ್ರಮುಖ ಆಸ್ಪತ್ರೆಗಳು, ಕಾಲೇಜುಗಳು ಹಾಗೂ ಸಿನಿಮಾ ಟಿಕೆಟ್ ಕೊಂಡಿಗಳು.',
-      utilEmergency: 'ತುರ್ತು ಮತ್ತು ನಾಗರಿಕ ಸಹಾಯವಾಣಿ',
+      utilEmergency: 'ತುರ್ತು ಮತ್ತು ರಕ್ಷಣಾ ಸಹಾಯವಾಣಿ',
+      utilCivic: 'ನಾಗರಿಕ, ಬೆಸ್ಕಾಂ, ಪ್ರಯಾಣ ಮತ್ತು ಜಿಲ್ಲಾ ಕಚೇರಿಗಳು',
       utilHospitals: 'ಪ್ರಮುಖ ಆಸ್ಪತ್ರೆಗಳು',
       utilCampuses: 'ಶಿಕ್ಷಣ ಸಂಸ್ಥೆಗಳು ಮತ್ತು ಸಿನಿಮಾ',
       footerNote:
@@ -253,7 +265,17 @@
       commuteSummary: 'ರೈಲು · NH-48 ಟ್ರಾಫಿಕ್ · KSRTC',
       eventsSummary: '6 ಋತುಮಾನದ ವಿಶೇಷತೆಗಳು',
       trailsSummary: '4 ಗೂಗಲ್ ಮ್ಯಾಪ್ಸ್ ಪ್ರವಾಸ ಮಾರ್ಗಗಳು',
-      desksSummary: '7 ಕನ್ನಡ ಮತ್ತು ಇಂಗ್ಲಿಷ್ ಸುದ್ದಿ ತಾಣಗಳು'
+      desksSummary: '7 ಕನ್ನಡ ಮತ್ತು ಇಂಗ್ಲಿಷ್ ಸುದ್ದಿ ತಾಣಗಳು',
+      infoKicker: 'ಜಿಲ್ಲಾ ವಿವರ ಮತ್ತು ಅಂಕಿಅಂಶ',
+      infoTitle: 'ಸಾಮಾನ್ಯ ಮಾಹಿತಿ',
+      infoMore: 'ಎಲ್ಲಾ ಜಿಲ್ಲಾ ವಿವರಗಳು (ವಿಸ್ತೀರ್ಣ, RTO, PIN & ಇತಿಹಾಸ)',
+      infoLess: 'ವಿವರ ಮುಚ್ಚಿ',
+      layerTaluks: 'ಎಲ್ಲಾ ತಾಲೂಕು',
+      layerPolice: 'ಪೊಲೀಸ್ ಠಾಣೆ',
+      layerHospitals: 'ಆಸ್ಪತ್ರೆಗಳು',
+      layerStadiums: 'ಕ್ರೀಡಾಂಗಣ',
+      layerImportant: 'ಪ್ರಮುಖ ಸ್ಥಳಗಳು',
+      viewOnStreetBtn: 'ರಸ್ತೆ ನಕ್ಷೆಯಲ್ಲಿ ನೋಡಿ'
     }
   };
 

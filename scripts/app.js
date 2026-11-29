@@ -302,13 +302,67 @@
       talukExpanded = !talukExpanded;
       syncTalukExpandUi();
     });
+
+    // General Information compact/extended toggle
+    const infoBtn = document.getElementById('info-expand-btn');
+    const infoRegion = document.getElementById('info-facts-region');
+    const infoLabel = document.getElementById('info-expand-label');
+    let infoExpanded = false;
+    window._syncInfoExpand = () => {
+      if (infoRegion) infoRegion.classList.toggle('is-open', infoExpanded);
+      if (infoBtn) infoBtn.setAttribute('aria-expanded', String(infoExpanded));
+      if (infoLabel) {
+        infoLabel.textContent = infoExpanded
+          ? t('infoLess', 'Hide district facts')
+          : t('infoMore', 'All official district facts (Area, RTO, PINs & History)');
+      }
+    };
+    window._syncInfoExpand();
+    infoBtn?.addEventListener('click', () => {
+      infoExpanded = !infoExpanded;
+      window._syncInfoExpand();
+    });
+  }
+
+  function renderGeneralInfo() {
+    const info = window.TUMAKURU_DATA.generalInfo;
+    if (!info) return;
+
+    const hiGrid = document.getElementById('info-highlights-grid');
+    if (hiGrid) {
+      hiGrid.innerHTML = info.highlights
+        .map(
+          (item) => `
+          <div class="info-stat-card">
+            <span class="info-stat-label">${item.label}</span>
+            <span class="info-stat-value tnum">${item.value}</span>
+            <span class="info-stat-note">${item.note}</span>
+          </div>
+        `
+        )
+        .join('');
+    }
+
+    const factsList = document.getElementById('info-facts-list');
+    if (factsList) {
+      factsList.innerHTML = info.facts
+        .map(
+          (f) => `
+          <div class="info-fact-row">
+            <span class="info-fact-key">${f.label}</span>
+            <span class="info-fact-val">${f.value}</span>
+          </div>
+        `
+        )
+        .join('');
+    }
   }
 
   function renderUtilitiesDrawer() {
     const data = window.TUMAKURU_DATA.utilities;
     const renderGroup = (elId, items) => {
       const container = document.getElementById(elId);
-      if (!container) return;
+      if (!container || !items) return;
       container.innerHTML = items
         .map((item) => {
           const attrs = item.external ? 'target="_blank" rel="noopener noreferrer"' : '';
@@ -326,6 +380,7 @@
     };
 
     renderGroup('util-emergency-list', data.emergency);
+    renderGroup('util-civic-list', data.civic);
     renderGroup('util-hospitals-list', data.hospitals);
     renderGroup('util-campuses-list', data.campusesAndMovies);
   }
@@ -514,6 +569,7 @@
     renderEvents();
     renderTrails();
     renderPlaces();
+    renderGeneralInfo();
     renderUtilitiesDrawer();
     initUtilitiesDrawer();
     initExploreControls();
@@ -527,6 +583,7 @@
       renderTrails();
       syncWeatherExpandUi();
       syncTalukExpandUi();
+      window._syncInfoExpand?.();
     });
   });
 })();

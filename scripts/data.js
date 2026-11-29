@@ -912,34 +912,425 @@ window.TUMAKURU_DATA = {
   ],
 
   /* ------------------------------------------------------------------------
-     Essential City Utilities, Emergency Helplines, Hospitals & Campuses
+     General Information — Official Tumakuru District & City Facts
+     ------------------------------------------------------------------------ */
+  generalInfo: {
+    highlights: [
+      { label: 'District Population', value: '26.79 Lakh', note: '2,678,980 (Census) · 4th in Karnataka' },
+      { label: 'District Area', value: '10,598 km²', note: '2nd largest district in Karnataka' },
+      { label: 'RTO & STD Code', value: 'KA-06 · 0816', note: 'KA-44 (Tiptur ARTO) · PIN 572101–106' },
+      { label: 'Taluks & Borders', value: '10 Taluks', note: 'Borders 10 districts (most in KA)' }
+    ],
+    facts: [
+      { label: 'Official Name', value: 'Tumakuru (ತುಮಕೂರು) · formerly Tumkur' },
+      { label: 'City Area (TMP)', value: '48.60 km² · Smart City Municipal Corporation' },
+      { label: 'Administrative Units', value: '10 Taluks · 11 Assembly Constituencies · 64 Hoblis' },
+      { label: 'Elevation & Climate', value: '822 m (2,697 ft) · Semi-arid Deccan Plateau' },
+      { label: 'Distance to Bengaluru', value: '70 km NW via NH-48 (Bengaluru–Pune Highway)' },
+      { label: 'District Formation', value: '1832 (First Collector: Maj. Gen. R. S. Dobbs)' },
+      { label: 'Geographic Quirk', value: 'Only discontiguous district in Karnataka (Pavagada exclave)' },
+      { label: 'Identity & Economy', value: 'Kalpataru Nadu (Copra/Coconut) · Shaikshanika Nagari · HAL & CBIC Node' },
+      { label: 'Languages Spoken', value: 'Kannada (Official), English, Telugu, Urdu, Hindi' }
+    ]
+  },
+
+  /* ------------------------------------------------------------------------
+     Interactive Map Layers — Police Stations, Hospitals, Stadiums, Important
+     ------------------------------------------------------------------------ */
+  mapLayers: {
+    police: {
+      label: 'Police Stations',
+      color: '#2B5B84',
+      items: [
+        {
+          id: 'sp-office',
+          name: 'District SP Office (Police HQ)',
+          area: 'Ashok Nagar · Sri Krishna Nagar Main Rd',
+          phone: '0816-2272340',
+          note: 'Tumakuru District Police Headquarters opposite RTO Office.',
+          lat: 13.3379,
+          lon: 77.1205,
+          svgX: 332,
+          svgY: 336
+        },
+        {
+          id: 'town-ps',
+          name: 'Tumakuru Town Police Station',
+          area: 'BH Road · Central Tumakuru',
+          phone: '112',
+          note: 'Central city law & order station near Town Hall & MG Road.',
+          lat: 13.3408,
+          lon: 77.1014,
+          svgX: 302,
+          svgY: 326
+        },
+        {
+          id: 'new-ext-ps',
+          name: 'New Extension Police Station',
+          area: 'SS Puram · MG Road',
+          phone: '112',
+          note: 'Covers SS Puram, MG Road, and SIT Extension neighborhoods.',
+          lat: 13.3324,
+          lon: 77.1128,
+          svgX: 314,
+          svgY: 356
+        },
+        {
+          id: 'jayanagar-ps',
+          name: 'Jayanagar Police Station',
+          area: '2nd Cross, Jayanagar Extension',
+          phone: '112',
+          note: 'Serves Jayanagar, Sapthagiri Extension & Ring Road East.',
+          lat: 13.3296,
+          lon: 77.1211,
+          svgX: 344,
+          svgY: 358
+        },
+        {
+          id: 'control-room',
+          name: 'Police Control Room (Batavadi)',
+          area: 'BH Road · Batavadi',
+          phone: '112',
+          note: '24×7 District emergency dispatch & traffic control hub.',
+          lat: 13.3248,
+          lon: 77.1292,
+          svgX: 354,
+          svgY: 342
+        },
+        {
+          id: 'kyathasandra-ps',
+          name: 'Kyathasandra Police Station',
+          area: 'Kyathasandra · NH-48',
+          phone: '112',
+          note: 'Covers NH-48 highway entry, Siddaganga Kshetra & DD Hills road.',
+          lat: 13.3072,
+          lon: 77.1476,
+          svgX: 368,
+          svgY: 366
+        }
+      ]
+    },
+    hospitals: {
+      label: 'Hospitals',
+      color: '#B83A2D',
+      items: [
+        {
+          id: 'district-hosp',
+          name: 'Tumakuru District Government Hospital',
+          area: 'BH Road · Ward No. 18',
+          phone: '108',
+          note: '24×7 Government trauma care, emergency ward & general hospital.',
+          lat: 13.3422,
+          lon: 77.1052,
+          svgX: 312,
+          svgY: 322
+        },
+        {
+          id: 'siddaganga-hosp',
+          name: 'Siddaganga Medical College & Hospital',
+          area: 'BH Road · Kyathasandra',
+          phone: '108',
+          note: 'Multi-specialty tertiary hospital with 24×7 ICU & emergency.',
+          lat: 13.3147,
+          lon: 77.1388,
+          svgX: 358,
+          svgY: 360
+        },
+        {
+          id: 'shridevi-hosp',
+          name: 'Shridevi Institute of Medical Sciences',
+          area: 'Sira Road · NH-48',
+          phone: '108',
+          note: 'Major teaching hospital & emergency center along Sira Road.',
+          lat: 13.3684,
+          lon: 77.0872,
+          svgX: 294,
+          svgY: 300
+        },
+        {
+          id: 'ssmc-hosp',
+          name: 'Sri Siddhartha Medical College Hospital',
+          area: 'Agalakote · BH Road West',
+          phone: '108',
+          note: 'Renowned medical college hospital serving west Tumakuru & Gubbi road.',
+          lat: 13.3526,
+          lon: 77.0645,
+          svgX: 274,
+          svgY: 324
+        },
+        {
+          id: 'aditya-hosp',
+          name: 'Aditya Orthopaedic & Trauma Centre',
+          area: 'SS Puram · Central Tumakuru',
+          phone: '108',
+          note: 'Specialized orthopaedic, fracture & surgical care in SS Puram.',
+          lat: 13.3318,
+          lon: 77.1156,
+          svgX: 326,
+          svgY: 354
+        }
+      ]
+    },
+    stadiums: {
+      label: 'Stadiums',
+      color: '#1D6B49',
+      items: [
+        {
+          id: 'mg-stadium',
+          name: 'Mahatma Gandhi (MG) Stadium',
+          area: 'Kothithopu · MG Road',
+          phone: '',
+          note: 'Tumakuru’s premier Smart City upgraded district stadium for athletics, cricket & public events.',
+          lat: 13.3374,
+          lon: 77.1088,
+          svgX: 314,
+          svgY: 340
+        },
+        {
+          id: 'gjc-ground',
+          name: 'Govt. Junior College Ground',
+          area: 'BH Road · City Centre',
+          phone: '',
+          note: 'Historic central open ground for morning walkers, sports meets & civic gatherings.',
+          lat: 13.3412,
+          lon: 77.1066,
+          svgX: 322,
+          svgY: 320
+        },
+        {
+          id: 'sit-ground',
+          name: 'SIT Sports Ground',
+          area: 'SIT Campus · BH Road',
+          phone: '',
+          note: 'Expansive engineering campus cricket, football & athletics arena.',
+          lat: 13.3268,
+          lon: 77.1261,
+          svgX: 348,
+          svgY: 356
+        },
+        {
+          id: 'tu-ground',
+          name: 'Tumkur University Sports Ground',
+          area: 'BH Road · Vishwavidyanilaya',
+          phone: '',
+          note: 'University inter-collegiate athletics, kabaddi & cricket grounds.',
+          lat: 13.3360,
+          lon: 77.1200,
+          svgX: 338,
+          svgY: 334
+        }
+      ]
+    },
+    important: {
+      label: 'Important Places',
+      color: '#C45D28',
+      items: [
+        {
+          id: 'dc-office',
+          name: 'DC Office (Mini Vidhan Soudha)',
+          area: 'Ashok Nagar · Tumakuru',
+          phone: '0816-2278718',
+          note: 'District administrative headquarters & Deputy Commissioner office.',
+          lat: 13.3468,
+          lon: 77.1035,
+          svgX: 306,
+          svgY: 314
+        },
+        {
+          id: 'rail-junction',
+          name: 'Tumakuru Railway Junction (TK)',
+          area: 'Railway Station Road',
+          phone: '139',
+          note: 'Major SWR rail hub linking Bengaluru, Mysuru, Hubballi & Shivamogga.',
+          lat: 13.3435,
+          lon: 77.1018,
+          svgX: 294,
+          svgY: 332
+        },
+        {
+          id: 'ksrtc-stand',
+          name: 'Tumakuru KSRTC Bus Stand',
+          area: 'Ashoka Road · Central Tumakuru',
+          phone: '',
+          note: '24×7 regional bus hub with frequent non-stop buses to Bengaluru.',
+          lat: 13.3418,
+          lon: 77.1030,
+          svgX: 320,
+          svgY: 336
+        },
+        {
+          id: 'city-corp',
+          name: 'Tumakuru City Corporation (Town Hall)',
+          area: 'Gandhi Nagar · BH Road',
+          phone: '9449872562',
+          note: 'Municipal corporation civic center & Smart City office.',
+          lat: 13.3383,
+          lon: 77.1012,
+          svgX: 298,
+          svgY: 350
+        },
+        {
+          id: 'siddaganga-pin',
+          name: 'Shree Siddaganga Matha',
+          area: 'Siddaganga Kshetra · 7 km',
+          phone: '',
+          note: 'Iconic 15th-century Lingayat monastery & Trividha Dasoha center.',
+          lat: 13.3075,
+          lon: 77.1518,
+          svgX: 364,
+          svgY: 374
+        },
+        {
+          id: 'hal-gubbi',
+          name: 'HAL Helicopter Factory',
+          area: 'Bidarehalla Kaval · Gubbi Taluk',
+          phone: '',
+          note: 'India’s largest helicopter manufacturing plant west of Tumakuru.',
+          lat: 13.3304,
+          lon: 76.8902,
+          svgX: 214,
+          svgY: 334
+        },
+        {
+          id: 'madhugiri-pin',
+          name: 'Madhugiri Monolith Fort',
+          area: 'Madhugiri Taluk · 43 km NE',
+          phone: '',
+          note: 'Asia’s second-largest monolithic rock fort & trek landmark.',
+          lat: 13.6606,
+          lon: 77.2116,
+          svgX: 330,
+          svgY: 186
+        },
+        {
+          id: 'pavagada-pin',
+          name: 'Pavagada Solar Park',
+          area: 'Pavagada Exclave · 98 km N',
+          phone: '',
+          note: '13,000-acre renewable solar horizon in northern Tumakuru.',
+          lat: 14.1011,
+          lon: 77.2804,
+          svgX: 432,
+          svgY: 94
+        }
+      ]
+    }
+  },
+
+  /* ------------------------------------------------------------------------
+     Essential City Utilities, Expanded Official Helplines, Hospitals & Campuses
      ------------------------------------------------------------------------ */
   utilities: {
     emergency: [
       {
-        name: 'Police & Emergency (ERSS)',
-        meta: '24×7 Karnataka Emergency Response',
+        name: 'Emergency Police (ERSS)',
+        meta: '24×7 Police, Fire & Unified Emergency',
         actionLabel: 'Call 112',
         href: 'tel:112'
       },
       {
         name: 'Ambulance (Arogya Kavacha)',
-        meta: 'Free 24×7 Medical Emergency',
+        meta: 'Free 24×7 Medical & Trauma Ambulance (Alt: 102)',
         actionLabel: 'Call 108',
         href: 'tel:108'
       },
       {
+        name: 'Fire & Rescue Services',
+        meta: '24×7 Fire Station Emergency Dispatch',
+        actionLabel: 'Call 101',
+        href: 'tel:101'
+      },
+      {
+        name: 'Tumakuru Disaster Management',
+        meta: 'Official District Emergency Control Room',
+        actionLabel: '0816-2213400',
+        href: 'tel:08162213400'
+      },
+      {
+        name: 'Women’s Helpline',
+        meta: '24×7 Safety & Support (Police Alt: 1091)',
+        actionLabel: 'Call 181',
+        href: 'tel:181'
+      },
+      {
+        name: 'Child Helpline (Childline)',
+        meta: '24×7 Child Protection & Emergency Care',
+        actionLabel: 'Call 1098',
+        href: 'tel:1098'
+      },
+      {
+        name: 'Cyber Crime Helpline',
+        meta: 'Online Financial Fraud & Cyber Reporting',
+        actionLabel: 'Call 1930',
+        href: 'tel:1930'
+      },
+      {
+        name: 'Crime Stopper (Karnataka Police)',
+        meta: 'Anonymous Crime Tips & Alerts',
+        actionLabel: 'Call 1090',
+        href: 'tel:1090'
+      }
+    ],
+    civic: [
+      {
         name: 'BESCOM Power Helpline',
-        meta: 'Tumakuru Electricity Outages & Faults',
+        meta: 'Tumakuru Electricity Outages & Line Faults',
         actionLabel: 'Call 1912',
         href: 'tel:1912'
       },
       {
-        name: 'Tumakuru District & Civic Portal',
-        meta: 'Official notices, revenue & Smart City links',
-        actionLabel: 'Open Portal',
-        href: 'https://tumkur.nic.in/en/public-utilities/',
-        external: true
+        name: 'Health & Blood Bank (Arogya Sahayavani)',
+        meta: '24×7 Medical Advice & Blood Availability',
+        actionLabel: 'Call 104',
+        href: 'tel:104'
+      },
+      {
+        name: 'NH-48 Highway Emergency (NHAI)',
+        meta: 'Roadside Rescue & Highway Ambulance',
+        actionLabel: 'Call 1033',
+        href: 'tel:1033'
+      },
+      {
+        name: 'Indian Railways Enquiry & Security',
+        meta: 'Live Train Help & Onboard Assistance',
+        actionLabel: 'Call 139',
+        href: 'tel:139'
+      },
+      {
+        name: 'Senior Citizens Helpline (Elder Line)',
+        meta: 'Assistance & Support for Elders',
+        actionLabel: 'Call 14567',
+        href: 'tel:14567'
+      },
+      {
+        name: 'Citizen’s Call Center (Tumakuru)',
+        meta: 'District Civic Services & Grievances',
+        actionLabel: 'Call 155304',
+        href: 'tel:155304'
+      },
+      {
+        name: 'DC Office (Mini Vidhan Soudha)',
+        meta: 'Tumakuru Deputy Commissioner Office',
+        actionLabel: '0816-2278718',
+        href: 'tel:08162278718'
+      },
+      {
+        name: 'Tumakuru City Corporation',
+        meta: 'Town Hall · Municipal Civic Desk',
+        actionLabel: '94498 72562',
+        href: 'tel:+919449872562'
+      },
+      {
+        name: 'Tumakuru RTO Office (KA-06)',
+        meta: 'BH Road · Transport & Licensing',
+        actionLabel: '0816-2278473',
+        href: 'tel:08162278473'
+      },
+      {
+        name: 'District Police Sub-Division',
+        meta: 'Tumakuru Town Sub-Division Office',
+        actionLabel: '0816-2272340',
+        href: 'tel:08162272340'
       }
     ],
     hospitals: [
@@ -962,6 +1353,13 @@ window.TUMAKURU_DATA = {
         meta: 'Sira Road · NH-48 Emergency & Specialty',
         actionLabel: 'Directions',
         href: 'https://www.google.com/maps/search/?api=1&query=Shridevi+Hospital+Sira+Road+Tumakuru',
+        external: true
+      },
+      {
+        name: 'Sri Siddhartha Medical College Hospital',
+        meta: 'Agalakote · BH Road West',
+        actionLabel: 'Directions',
+        href: 'https://www.google.com/maps/search/?api=1&query=Sri+Siddhartha+Medical+College+Hospital+Tumakuru',
         external: true
       }
     ],
@@ -986,8 +1384,16 @@ window.TUMAKURU_DATA = {
         actionLabel: 'BookMyShow',
         href: 'https://in.bookmyshow.com/explore/movies-tumakuru',
         external: true
+      },
+      {
+        name: 'Official District Portal',
+        meta: 'tumkur.nic.in · Public Utilities & Notices',
+        actionLabel: 'Open Portal',
+        href: 'https://tumkur.nic.in/en/helpline/',
+        external: true
       }
     ]
   }
 };
+
 

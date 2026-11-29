@@ -481,7 +481,7 @@
       </div>
     </section>
 
-    <!-- Priority 5: Interactive 10-Taluk District Map -->
+    <!-- Priority 5: Interactive 10-Taluk District Map + Civic Place Layers -->
     <section class="section reveal" id="map">
       <div class="container">
         <div class="section-head">
@@ -496,6 +496,30 @@
           </div>
         </div>
 
+        <!-- Map Civic Layer Filter Bar: Taluks, Police, Hospitals, Stadiums, Important Places -->
+        <div class="map-layer-bar" role="tablist" aria-label="Show places on map">
+          <button type="button" class="layer-chip is-active" data-map-layer="taluks">
+            <span class="layer-dot" style="background:var(--accent)"></span>
+            <span data-i18n="layerTaluks">All Taluks</span>
+          </button>
+          <button type="button" class="layer-chip" data-map-layer="police">
+            <span class="layer-dot" style="background:#2B5B84"></span>
+            <span data-i18n="layerPolice">Police</span>
+          </button>
+          <button type="button" class="layer-chip" data-map-layer="hospitals">
+            <span class="layer-dot" style="background:#B83A2D"></span>
+            <span data-i18n="layerHospitals">Hospitals</span>
+          </button>
+          <button type="button" class="layer-chip" data-map-layer="stadiums">
+            <span class="layer-dot" style="background:#1D6B49"></span>
+            <span data-i18n="layerStadiums">Stadiums</span>
+          </button>
+          <button type="button" class="layer-chip" data-map-layer="important">
+            <span class="layer-dot" style="background:#C45D28"></span>
+            <span data-i18n="layerImportant">Important Places</span>
+          </button>
+        </div>
+
         <div class="map-layout">
           <div class="map-canvas-card">
             <div class="svg-map-stage" id="svg-map-stage">
@@ -504,7 +528,7 @@
                 class="tumakuru-svg"
                 viewBox="0 0 560 540"
                 role="img"
-                aria-label="Interactive map of Tumakuru district showing all 10 taluks and bordering districts"
+                aria-label="Interactive map of Tumakuru district showing all 10 taluks and civic place layers"
               ></svg>
             </div>
 
@@ -517,69 +541,137 @@
               ></iframe>
             </div>
 
-            <div class="taluk-chip-bar" id="taluk-chip-bar" aria-label="Quick taluk selector"></div>
+            <div class="taluk-chip-bar" id="taluk-chip-bar" aria-label="Quick map selector"></div>
           </div>
 
           <aside class="taluk-inspector" aria-live="polite" style="padding:0;overflow:hidden;gap:0">
-            <div style="padding:18px 18px 14px">
-              <div class="taluk-head">
-                <div>
-                  <h3 class="taluk-name" id="inspector-name">Tumakuru Taluk</h3>
-                  <div class="taluk-kn" id="inspector-kn">ತುಮಕೂರು</div>
+            <!-- Taluk Inspector View -->
+            <div id="taluk-inspector-panel">
+              <div style="padding:18px 18px 14px">
+                <div class="taluk-head">
+                  <div>
+                    <h3 class="taluk-name" id="inspector-name">Tumakuru Taluk</h3>
+                    <div class="taluk-kn" id="inspector-kn">ತುಮಕೂರು</div>
+                  </div>
+                  <span class="taluk-badge" id="inspector-badge">District HQ</span>
                 </div>
-                <span class="taluk-badge" id="inspector-badge">District HQ</span>
-              </div>
 
-              <div class="taluk-facts" style="margin-top:12px">
-                <div>
-                  <div class="taluk-fact-label" data-i18n="factDist">From City</div>
-                  <div class="taluk-fact-val tnum" id="inspector-dist">0 km</div>
-                </div>
-                <div>
-                  <div class="taluk-fact-label" data-i18n="factElev">Elevation</div>
-                  <div class="taluk-fact-val tnum" id="inspector-elev">822 m</div>
-                </div>
-                <div>
-                  <div class="taluk-fact-label" data-i18n="factCoords">Coords</div>
-                  <div class="taluk-fact-val tnum" id="inspector-coords" style="font-size:0.82rem">13.34°N</div>
-                </div>
-              </div>
-
-              <!-- Extendable description & notable places list -->
-              <div class="collapsible-region" id="taluk-details-region">
-                <div class="collapsible-inner">
-                  <p class="taluk-desc" id="inspector-desc" style="margin-top:12px"></p>
-
-                  <div class="taluk-highlights" style="margin-top:14px">
-                    <h4 data-i18n="notablePlaces">Notable Places &amp; Identity</h4>
-                    <ul class="highlight-list" id="inspector-highlights"></ul>
+                <div class="taluk-facts" style="margin-top:12px">
+                  <div>
+                    <div class="taluk-fact-label" data-i18n="factDist">From City</div>
+                    <div class="taluk-fact-val tnum" id="inspector-dist">0 km</div>
+                  </div>
+                  <div>
+                    <div class="taluk-fact-label" data-i18n="factElev">Elevation</div>
+                    <div class="taluk-fact-val tnum" id="inspector-elev">822 m</div>
+                  </div>
+                  <div>
+                    <div class="taluk-fact-label" data-i18n="factCoords">Coords</div>
+                    <div class="taluk-fact-val tnum" id="inspector-coords" style="font-size:0.82rem">13.34°N</div>
                   </div>
                 </div>
+
+                <!-- Extendable description & notable places list -->
+                <div class="collapsible-region" id="taluk-details-region">
+                  <div class="collapsible-inner">
+                    <p class="taluk-desc" id="inspector-desc" style="margin-top:12px"></p>
+
+                    <div class="taluk-highlights" style="margin-top:14px">
+                      <h4 data-i18n="notablePlaces">Notable Places &amp; Identity</h4>
+                      <ul class="highlight-list" id="inspector-highlights"></ul>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="taluk-actions" style="margin-top:14px">
+                  <button type="button" class="btn btn-primary" id="inspector-weather-btn" data-i18n="checkWeatherBtn">
+                    Check Live Weather
+                  </button>
+                  <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" id="inspector-maps-link" data-i18n="openMapsBtn">
+                    Open in Google Maps
+                  </a>
+                </div>
               </div>
 
-              <div class="taluk-actions" style="margin-top:14px">
-                <button type="button" class="btn btn-primary" id="inspector-weather-btn" data-i18n="checkWeatherBtn">
-                  Check Live Weather
-                </button>
-                <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" id="inspector-maps-link" data-i18n="openMapsBtn">
-                  Open in Google Maps
-                </a>
-              </div>
+              <button
+                type="button"
+                class="expand-bar-btn"
+                id="taluk-expand-btn"
+                aria-expanded="false"
+                aria-controls="taluk-details-region"
+              >
+                <span id="taluk-expand-label" data-i18n="talukMore">Description &amp; notable places</span>
+                <span class="expand-chevron" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+                </span>
+              </button>
             </div>
 
-            <button
-              type="button"
-              class="expand-bar-btn"
-              id="taluk-expand-btn"
-              aria-expanded="false"
-              aria-controls="taluk-details-region"
-            >
-              <span id="taluk-expand-label" data-i18n="talukMore">Description &amp; notable places</span>
-              <span class="expand-chevron" aria-hidden="true">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
-              </span>
-            </button>
+            <!-- Civic Place Layer Inspector View (Police / Hospitals / Stadiums / Important) -->
+            <div id="layer-inspector-panel" hidden style="padding:18px">
+              <div class="taluk-head">
+                <div>
+                  <h3 class="taluk-name" id="layer-pin-name" style="font-size:1.55rem">Place</h3>
+                  <div class="taluk-kn" id="layer-pin-area">Area</div>
+                </div>
+                <span class="taluk-badge" id="layer-pin-badge">Layer</span>
+              </div>
+
+              <p class="taluk-desc" id="layer-pin-note" style="margin-top:10px"></p>
+
+              <div class="taluk-actions" style="margin-top:12px">
+                <button type="button" class="btn btn-primary" id="layer-pin-street" data-i18n="viewOnStreetBtn">
+                  Locate on Street Map
+                </button>
+                <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" id="layer-pin-maps" data-i18n="openMapsBtn">
+                  Open in Google Maps
+                </a>
+                <a href="#" class="btn btn-secondary" id="layer-pin-call" hidden>Call</a>
+              </div>
+
+              <div class="layer-list" id="layer-items-list" aria-label="Places in selected map layer"></div>
+            </div>
           </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Priority 6: Compact & Extendable General Information Section -->
+    <section class="section reveal" id="info">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker" data-i18n="infoKicker">District Profile &amp; Key Facts</div>
+            <h2 class="section-title" data-i18n="infoTitle">General Information</h2>
+          </div>
+
+          <button type="button" class="btn btn-secondary" data-open-utilities style="padding:8px 14px;font-size:0.8rem">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            <span data-i18n="utilitiesBtn">Helplines</span>
+          </button>
+        </div>
+
+        <div class="info-shell">
+          <div class="info-highlights-grid" id="info-highlights-grid"></div>
+
+          <div class="collapsible-region" id="info-facts-region">
+            <div class="collapsible-inner">
+              <div class="info-facts-list" id="info-facts-list"></div>
+            </div>
+          </div>
+
+          <button
+            type="button"
+            class="expand-bar-btn"
+            id="info-expand-btn"
+            aria-expanded="false"
+            aria-controls="info-facts-region"
+          >
+            <span id="info-expand-label" data-i18n="infoMore">All official district facts (Area, RTO, PINs &amp; History)</span>
+            <span class="expand-chevron" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+            </span>
+          </button>
         </div>
       </div>
     </section>
@@ -598,13 +690,14 @@
         <a href="#news" data-i18n="navNewsShort">News</a>
         <a href="#explore" data-i18n="navExplore">Explore</a>
         <a href="#map" data-i18n="navMap">District Map</a>
+        <a href="#info" data-i18n="infoTitle">General Info</a>
         <button type="button" data-open-utilities style="color:var(--accent);font-weight:600" data-i18n="utilitiesBtn">Helplines</button>
         <a href="https://tumkur.nic.in/en/" target="_blank" rel="noopener noreferrer">tumkur.nic.in ↗</a>
       </div>
     </div>
   </footer>
 
-  <!-- Slide-Up Essential Utilities & Helplines Drawer -->
+  <!-- Slide-Up Essential Utilities & Expanded Helplines Drawer -->
   <div class="drawer-backdrop" id="utilities-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="utilities-drawer-title">
     <div class="utilities-drawer" id="utilities-drawer">
       <div class="drawer-handle" aria-hidden="true"></div>
@@ -622,8 +715,13 @@
       </div>
 
       <div class="util-group">
-        <div class="util-group-title" data-i18n="utilEmergency">Emergency &amp; Civic Helplines</div>
+        <div class="util-group-title" data-i18n="utilEmergency">Emergency &amp; Rescue Helplines</div>
         <div class="util-list" id="util-emergency-list"></div>
+      </div>
+
+      <div class="util-group">
+        <div class="util-group-title" data-i18n="utilCivic">Civic, Power, Travel &amp; District Offices</div>
+        <div class="util-list" id="util-civic-list"></div>
       </div>
 
       <div class="util-group">

@@ -2930,6 +2930,270 @@ body.is-kn .sub-section-title {
   }
 }
 
+/* ==========================================================================
+   Highlighted Architectural Section Headers
+   Clear visual anchoring while scrolling fast on mobile or desktop
+   ========================================================================== */
+
+.section-head {
+  position: relative;
+  padding: 12px 16px;
+  border-left: 4px solid var(--accent);
+  border-radius: 0 var(--radius-md) var(--radius-md) 0;
+  background: linear-gradient(90deg, var(--accent-soft) 0%, rgba(29, 78, 61, 0.02) 70%, transparent 100%);
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 18px;
+}
+
+.section-kicker {
+  color: var(--accent);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+.section-title {
+  color: var(--ink);
+}
+
+/* ==========================================================================
+   Map Civic Layers (Police Stations, Hospitals, Stadiums, Important Places)
+   ========================================================================== */
+
+.map-layer-bar {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+  margin-bottom: 12px;
+  scrollbar-width: none;
+}
+
+.map-layer-bar::-webkit-scrollbar {
+  display: none;
+}
+
+.layer-chip {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 13px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-strong);
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--ink-secondary);
+  transition: all 0.2s var(--ease);
+}
+
+.layer-chip:hover {
+  color: var(--ink);
+  border-color: var(--accent);
+}
+
+.layer-chip.is-active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+}
+
+.layer-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.taluk-shape.is-dimmed {
+  opacity: 0.55;
+}
+
+.taluk-label.is-dimmed {
+  opacity: 0.42;
+}
+
+.map-pin-group {
+  cursor: pointer;
+  transition: transform 0.2s var(--ease);
+}
+
+.layer-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 14px;
+  max-height: 220px;
+  overflow-y: auto;
+  padding-right: 2px;
+}
+
+.layer-list-row {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 11px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-subtle);
+  border: 1px solid transparent;
+  text-align: left;
+  transition: border-color 0.2s var(--ease), background-color 0.2s var(--ease);
+}
+
+.layer-list-row.is-selected {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.layer-pin-num {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  color: #ffffff;
+  font-size: 0.72rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.layer-pin-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.layer-pin-text strong {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.layer-pin-text span {
+  font-size: 0.74rem;
+  color: var(--ink-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ==========================================================================
+   General Information Section (Population, Area, RTO, STD & District Facts)
+   ========================================================================== */
+
+.info-shell {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+}
+
+.info-highlights-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  padding: 16px;
+}
+
+.info-stat-card {
+  background: var(--bg-subtle);
+  border-radius: var(--radius-sm);
+  padding: 13px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.info-stat-label {
+  font-size: 0.69rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink-muted);
+}
+
+.info-stat-value {
+  font-family: var(--font-display);
+  font-size: 1.55rem;
+  line-height: 1.1;
+  color: var(--ink);
+}
+
+.info-stat-note {
+  font-size: 0.74rem;
+  color: var(--ink-secondary);
+  line-height: 1.35;
+}
+
+.info-facts-list {
+  padding: 0 16px 16px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+}
+
+.info-fact-row {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.86rem;
+}
+
+.info-fact-row:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.info-fact-key {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--accent);
+}
+
+.info-fact-val {
+  color: var(--ink);
+  font-weight: 500;
+}
+
+@media (min-width: 680px) {
+  .info-highlights-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    padding: 20px;
+    gap: 12px;
+  }
+
+  .info-facts-list {
+    padding: 0 20px 20px;
+  }
+
+  .info-fact-row {
+    flex-direction: row;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  .info-fact-val {
+    text-align: right;
+  }
+
+  .map-layer-bar {
+    flex-wrap: wrap;
+    overflow-x: visible;
+  }
+}
+
+
 
 
 
