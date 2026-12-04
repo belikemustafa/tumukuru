@@ -1,7 +1,39 @@
 {
-  "updatedAt": "2026-12-03T17:05:57.305Z",
+  "updatedAt": "2026-12-04T09:32:25.537Z",
   "source": "GitHub Actions RSS Wire",
   "items": [
+    {
+      "title": "Bengaluru-Tumakuru Metro Approved In-Principle: ₹19,101 Cr PPP Plan in Progress",
+      "source": "Metro Rail News",
+      "lang": "en",
+      "category": "Live News",
+      "publishedAt": "2026-12-04T08:20:00.000Z",
+      "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE9CLUlHS1hBNnYxbUo1SXFIei1rTkl0MWM0ek01RnhKQ2U5bGlOVGRuaXkzY1h0VE1YWVM5Um9DOERWUi1NNnhfX01QbmljYU5fNEREQ1MwRm9Ba0NwWXpqejhzdWhINzBjTkFURlZDNVFvY3I0c2c?oc=5"
+    },
+    {
+      "title": "Karnataka Cabinet gives in-principle approval for Rs 19,101-crore Bengaluru–Tumakuru Metro project",
+      "source": "ProjectsMonitor",
+      "lang": "en",
+      "category": "Live News",
+      "publishedAt": "2026-12-04T05:20:19.000Z",
+      "link": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxPbTBCT19ibVlDQ0N6ejFnbFFVZF93anFwWVR5ejlsMnVkX2xvVWNxSjVNS2VPTTNOTzllWkkxdV90TlVjX01OZExsQjZaY2NKYVpHeXEtZTMxVm9KTnBwQzBuVlZORk44akdPa01FRUsxcmJfdlplMW9DTU9JeGhhd1FMcFZ0bEVrOW5LenRMSjV2V1h1bHpUQ1l2ZkZLMTNhSUEzMWVOX3VsbzM3WGprSFplQ1BpZmN6ZkI4RUEzc1dMdG5KVDdYUFFfRDRFNDAzZzcwb21XQXI?oc=5"
+    },
+    {
+      "title": "Rs 19k-crore Green Line extension to Tumakuru may become Bengaluru Metro’s first PPP model",
+      "source": "The Times of India",
+      "lang": "en",
+      "category": "Live News",
+      "publishedAt": "2026-12-03T17:37:00.000Z",
+      "link": "https://news.google.com/rss/articles/CBMi-gFBVV95cUxOaUxoR0FqVWRwb29uRXkzanZWdTV5YUJDZHVqSjZMOHIxNk93VFRNN0hKbHNncW1JcnhWOExEcW1VMTJTU1BEd0tOMFU5T2FYSFlIc1VaXzk2WmRZa21kSEhwSTh1NVpnODdXTkNUMUFOX1VjNGE4UEJncktjNXlMWEZidkdOYkQ3LUhjOE91MElRR0tIOGt6bFlYSUdXVktONDZWT0wwbTlxOGdNY205N2dxMG02LUxwZXNHbnY0Q3d4ZS1BQlNKMFMwS05BdG5IX2JGanlfTDVpQ1ZBcE1LMmhxQWNMMXlFaDVBRkI1dXU2WmVtVVJnekFn0gH_AUFVX3lxTE5OSEpxS3g3LTRscmF0QVVPaHNZdmhiYUhOWWJkTjFEckhyd0NCd09xTFJwdzZLeERUWkdjc2pNWXV3VWFCbVo5a2FUXzhycnRaTWZmVm5lZm1TVkM1ckluWFh2Nm9ReG1JVGpIc2dTaFBjYXBzYUF4Z2RYZXMzTFNKTHpvdTg4WktYTHViU2U2WkdzWUpaVVdkNC05ZWFhSTB2SEdDTEVvX2NZaUFUSVJXcU5WZjkxcVoyYk53R2pEdTFVcmVvUThheFVWYXJ0NFlRd2RrcE5jTURsbXVVWk5SNmlCQzZFa3lDWjB3SzA0TnZ1LTJCaXZyNDhnQU12aw?oc=5"
+    },
+    {
+      "title": "127 bank accounts in Tumakuru dist used for illegal transactions",
+      "source": "Deccan Herald",
+      "lang": "en",
+      "category": "Live News",
+      "publishedAt": "2026-12-03T17:26:41.000Z",
+      "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQU2I4X09XcVdxMHU5VzZTVzZMSXEtWl9FMGxOS01sZlRJbjYyWG1ZUlRxd2lPZmhtSWJqODlHWXJreHA0SVluNVgxeVgwY0p6eHpYX0l4SzRnWVlaN1hrc2NoUEhBSHhycERFa05Ya0MtMnJ3aHFlanZGMFh6VGVtYWtMLUZuNE9kSEM4bzBFMzdoWllkQ3Q4XzlpNkp4b3VpY1ZqQW1WalpPTWZNRUtpMldDdjRZci1f?oc=5"
+    },
     {
       "title": "Karnataka Cabinet gives in-principle nod for Bengaluru-Tumakuru metro project",
       "source": "The Hindu",
@@ -27,12 +59,12 @@
       "link": "https://news.google.com/rss/articles/CBMi-gFBVV95cUxQYmFrNktUeEc4WldNbnh3UUJMYmVZeGN5MGZERDhMUVFSaEZ0OTNXMnFYM3h6NV9iZ1libEN2bVBXQldhX25NYVdvMkFUZUYwUkJReUY4ZlNVYnVpcVRhOVZoQkR6UllXZDZMczhzR2xuQ3E1M1MzOU5lRV8xckpJNEM3SjNaeFVGNEl1S1lBS1RwamRXME93OWlmekl3eExjejhwblZrQkNPb0dKMGg0Si1FTjdnNElzZ1Fmblk2MVN2UnZsSlRMUy1NdDk0UmN3T204UFpyTEpMOF9QdGp1OXNjSnlIS2JhYkdjNHY4Y0t1ejNnTWFRX2FB0gH_AUFVX3lxTE5mTldrUnFRbk5DUEh2dDd3Nk8xVHhSSmxXSEpuVkJVbk1LWEpVSTRfQnpUTUkycnZiT18zNF9BTE5FY1NoY09FVHpKMnl2SjBhcTFlRHNBaHB4UkR5X2F2cTl4ZFRXVndJNE1nYWIzNVJ0SnFhUjQ1QzNpaHlESmVUemNUWVNUVnoyVE1FbXp0WGlDWjJERXZRRVJaeWJzQTBiQjhzS1EwRm04aG5YNUo2QWxRY0dqakdneElwR1pFUUY3NlUzOXZIbWhibVZQMmtBcXdIOHpPUUNMdzhOeHc2SFh6OGEwekFIT21HUm9PQ0s0S0Y0X2NLZXlPZThJbw?oc=5"
     },
     {
-      "title": "Bengaluru-Tumakuru Metro Project Gets In-Principle Cabinet Approval: ₹19,101 Crore Plan for 55-Km Extension",
-      "source": "Howl.Link",
+      "title": "Silver Rate Today in Tumkur (03 Dec 2026)",
+      "source": "Kotak Neo",
       "lang": "en",
       "category": "Live News",
-      "publishedAt": "2026-12-03T05:05:39.000Z",
-      "link": "https://news.google.com/rss/articles/CBMiO0FVX3lxTE1KM05WdGpWSE1saEdQTWp6ZjZrUG9TaThaQUl5b0s4RmZDNWdvSW8zM2I3ZXpFR0xnZks4?oc=5"
+      "publishedAt": "2026-12-03T01:52:17.000Z",
+      "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTE5hOFBuUUlvaDB2QXA4R3NvMWpsM2pMMXJsM2FBdVAyX3p0V2t4QmtOLWZhTXo0b3ZlTXFTb0dxOGNqRTVMMDBtWXVPdUgzbk11VW11Tkhqazc3VV9vaHl3MTZSQ1JLUU9kbVBWdmRaeVB5cGlh?oc=5"
     },
     {
       "title": "Minamida and THS Springs to invest INR 120 crore in Tumakuru, Karnataka",
@@ -43,44 +75,12 @@
       "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxOZE5PUTFEQ2k4ZXByOTlPTVltanJEbFZ4QlRaUWNCdjhweVBpRDNyME5OOGJtQ0c5LVdtZGdEcDAyWFYzR2RLTDMyOVR0cWVMUjJlT3ltekRsZUJMWkF5TmlWa2RGUVNBcV9fTDBLYVBzZVJZUXlUempPcE9kdWduV09zVzVUTjVDeEdCakZFZURwdUJSNUN2WTkzWGNIbFEwV3VlRm9Sb3BSLS1ZRDJIWGRhRnplQ1ZGUktQM3lIRQ?oc=5"
     },
     {
-      "title": "Couple die after their mini-goods vehicle rams into KSRTC bus on Bengaluru-Tumakuru highway",
-      "source": "The Times of India",
-      "lang": "en",
-      "category": "Live News",
-      "publishedAt": "2026-12-02T20:17:00.000Z",
-      "link": "https://news.google.com/rss/articles/CBMi_AFBVV95cUxNZkRfdjdpaGdQQ2E2OUp3ck1kS19DZzR3ci1jZFA4RlViR05pQklNbXFNR3JtREVORlpPYlcwMnhBOENsQ3dqSWhCc2dNeWc2VzN4cTRhbUFLRXZvZGYzNldhT01SNHQ3T0p5YV9uSjFDM0hacm0zOTNMNnFZT1pTUGZjVEw3NXNlVmZTbzhJdHplT1VLbmstbS1zWl9XaVFBSm10aFQ1ZzhpVzNSN1hiSEdJMjY2ZWhISFR4TW5keFJiWGhHMExzSFBuN1dMYzBaeDdEVjc5dHJxX0VydmFhMHVoVmZfYld0Y195QkR0T2FrUHhJbS1JWXpOQ0vSAYICQVVfeXFMTXFpTHVtQzRyUGc3V3ByRXgtUHNZcWIxWVNWZUI4eldZZDk1Q2pEXzNyNGZOQ3l1SWNNTDJINExETW42andzR294NFEyT0huQ2VqV1VPbmYzVnR4Mk9JZVlhb2hzZ2E1djdfaE9YUXJYV3Eyb21NUTd0S0t3SWxiOG5ZTTZxRTlFTUZOODg4b0hrQjNuOXdNcHlQTVN3d0o2VW13M2FrcFc5MmpJLTdsWVFQUUJUbk5YQXkyY1AxZ2c2MkJyMjFMelVFeWJ0bkw1QVpVSjhPenk4UUp4UG5fLWxJdWUxcXppU1I3Yk1nTDdycXdkb0gyQTJVSkRWVUhMbWZR?oc=5"
-    },
-    {
-      "title": "Boost to Tumakuru metro: Karnataka cabinet nod to Rs 19,101-cr rapid transit system under PPP",
-      "source": "Deccan Herald",
-      "lang": "en",
-      "category": "Live News",
-      "publishedAt": "2026-12-02T17:15:17.000Z",
-      "link": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxOaktadWh0V2I0WXFkMWJaYVJFaUNYZ2ktRXRJSy00NnJaWUxFbHhNRWhLeDRvcUVDSi12VFMtby1oYWlMbUFHSm1MV2lDbkRrU1IxRllOS3NtNF9wR1NKazZmUzlYVm14YmNZTHNKYklvT3J5SXVNc2pvNXltUG5xamlRMUh1aFhodlpldVpLeVVfTlVtcWplUldZTWRROUlRWEhLN2NNb2hZNnVZZGpwRVItbWV0U2VhNGM3aFBtandaSGtMWWFoMkVycnpmS3RvSWlVaVNKS001Q0hL?oc=5"
-    },
-    {
-      "title": "Out on parole, murder convict married jail psychiatrist; now held in theft case",
-      "source": "The Indian Express",
-      "lang": "en",
-      "category": "Live News",
-      "publishedAt": "2026-11-30T08:03:42.000Z",
-      "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNU1hRLTBhWDRLVmtVa0N3OXNvY1czSWdTRnd4d0tyUEk0bTJJQkxYQWpPdTNXZ2ZBMzNxS0p2SUo4R2dVMlRjaDZtMF90cGpHOWxUc0xJRG1SdTRwM2NySzk2aF84MGtyN1Rjc3VOV19JenJWeWM5RUowd3dnNDNpOC05ellRN1UtWjRPc3JzaGxPOHlfdU1qekNQX3ZXNzl0S0ExX0dqTjlqenc1X3JjMmtuM01tQdIBvAFBVV95cUxQOVhsRXZmQ3YzZkZfemxvZVcxNXNYblFGM1NSSXh1bTBWTUxJMkN0blRrQW81ZjVkS000ZndBeE1UUW8zay1Yb0cwd0h1SW13azVINkhUdThsWkRGQnlWX0tlRWpMaFFCYmxzRE4tZUhLQl9rNU5uYzVXYTZ3OFEtMGlQWmZvbW42LU9YMU1GZ0t3OEFLM2I0aDVyZjVqcGsxTDZiS0pDaVMxR3U5am5OZXFFam15NnVYMzBucw?oc=5"
-    },
-    {
-      "title": "Tata Aeris On Road Price Tumkur Nov 2026 - ₹6.46L",
+      "title": "Maruti Suzuki S Cross On Road Price Tumkur Nov 2026 - ₹10.81L",
       "source": "ZigWheels.com",
       "lang": "en",
       "category": "Live News",
-      "publishedAt": "2026-09-25T07:00:00.000Z",
-      "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE5URWpfcXczdXZRWXN4WXpqWFhhaVpaampnUUs5aGRCTjNHbzNvaUJ2VTBkd2lxZWZWcllCX2dUWklqeE41ZWlrTi1Zd1VfU09EaFl2NlBCYmdndTFoNm05alUyd2RuRkt1cDhvOXRhZ0E?oc=5"
-    },
-    {
-      "title": "Ather Konarc price in Tumkur - December 2026 on road price of Konarc in Tumkur",
-      "source": "BikeWale",
-      "lang": "en",
-      "category": "Live News",
-      "publishedAt": "2026-08-29T11:11:23.000Z",
-      "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5INm1XV053TmIwMGdCRzVqYldWWGZvTU4zNDBNMVM1eHMzdFhqWjVRY2RqMUZqdWhwUDM4cnY4T0xPd3JRcUNRRVBFWi1NaTJEaTl2TmNOY3Q1ZmJ1cTVCaHR0M3BmRG42LWVRSQ?oc=5"
+      "publishedAt": "2026-11-25T08:00:00.000Z",
+      "link": "https://news.google.com/rss/articles/CBMif0FVX3lxTFBwVmt0RmlxLUk1Rk1XQWJNWjN0dDZzVTdQRG5kYjRpY2xSQlVUUkk3OURWcE90S2NKdlZFbm5JeTNRZ0xSeEp4cHZtN2s4UFlDNXBSOXpFOHNUdDRMQ3k4akJabGhLOHFtbFZGVll6aDFmMWNjeXhKZEx0UGVodXc?oc=5"
     },
     {
       "title": "Railway Station Name Change: अब बदला जाएगा इस रेलवे स्टेशन का नाम, राज्य सरकार ने दी प्रस्ताव को मंजूरी",
