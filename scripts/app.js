@@ -395,7 +395,11 @@
       backdrop.hidden = false;
       requestAnimationFrame(() => backdrop.classList.add('is-open'));
       document.body.style.overflow = 'hidden';
-      closeBtn?.focus();
+      try {
+        closeBtn?.focus({ preventScroll: true });
+      } catch (_err) {
+        closeBtn?.focus();
+      }
     }
 
     function closeDrawer() {
@@ -433,7 +437,27 @@
     });
 
     const searchInput = document.getElementById('place-search');
+    const placesGrid = document.getElementById('places-grid');
     if (searchInput) {
+      searchInput.addEventListener('focus', () => {
+        if (placesGrid && placesGrid.offsetHeight > 0) {
+          placesGrid.style.minHeight = `${placesGrid.offsetHeight}px`;
+        }
+      });
+      searchInput.addEventListener('blur', () => {
+        if (placesGrid) {
+          setTimeout(() => {
+            if (document.activeElement !== searchInput) {
+              placesGrid.style.minHeight = '';
+            }
+          }, 160);
+        }
+      });
+      searchInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          searchInput.blur();
+        }
+      });
       searchInput.addEventListener('input', (e) => {
         searchQuery = e.target.value;
         renderPlaces();
@@ -561,7 +585,140 @@
     }
   }
 
+  function initKeyboardStability() {
+    const NON_TEXT_INPUT_TYPES = new Set([
+      'checkbox',
+      'radio',
+      'button',
+      'submit',
+      'reset',
+      'range',
+      'file',
+      'color',
+      'hidden',
+      'image'
+    ]);
+
+    function isTextInput(el) {
+      if (!el || el.nodeType !== 1) return false;
+      const tag = el.tagName;
+      if (tag === 'TEXTAREA') return true;
+      if (tag === 'INPUT') {
+        const type = (el.getAttribute('type') || 'text').toLowerCase();
+        return !NON_TEXT_INPUT_TYPES.has(type);
+      }
+      return Boolean(el.isContentEditable);
+    }
+
+    let lastWidth = window.innerWidth;
+    let preFocusScrollY = null;
+    let focusRestoreTimer = null;
+    let blurRestoreTimer = null;
+
+    function updateStableVh(force) {
+      const w = window.innerWidth;
+      if (!force) {
+        // Ignore height-only resizes while a text input is focused (virtual keyboard popup)
+        if (isTextInput(document.activeElement) && Math.abs(w - lastWidth) < 2) {
+          return;
+        }
+        if (Math.abs(w - lastWidth) < 2) {
+          return;
+        }
+      }
+      lastWidth = w;
+      document.documentElement.style.setProperty('--stable-vh', `${window.innerHeight * 0.01}px`);
+    }
+
+    updateStableVh(true);
+
+    window.addEventListener(
+      'resize',
+      () => {
+        updateStableVh(false);
+      },
+      { passive: true }
+    );
+
+    window.addEventListener(
+      'orientationchange',
+      () => {
+        setTimeout(() => updateStableVh(true), 250);
+      },
+      { passive: true }
+    );
+
+    // Capture scroll position immediately before focusing an input
+    document.addEventListener(
+      'pointerdown',
+      (e) => {
+        if (isTextInput(e.target)) {
+          preFocusScrollY = window.scrollY;
+        }
+      },
+      { passive: true, capture: true }
+    );
+
+    function instantScrollTo(y) {
+      const maxY = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+      const targetY = Math.min(Math.max(0, y), maxY);
+      const html = document.documentElement;
+      const prevBehavior = html.style.scrollBehavior;
+      html.style.scrollBehavior = 'auto';
+      window.scrollTo(0, targetY);
+      html.style.scrollBehavior = prevBehavior;
+    }
+
+    document.addEventListener('focusin', (e) => {
+      if (!isTextInput(e.target)) return;
+      clearTimeout(blurRestoreTimer);
+      clearTimeout(focusRestoreTimer);
+
+      const savedY = preFocusScrollY !== null ? preFocusScrollY : window.scrollY;
+      preFocusScrollY = savedY;
+
+      const isMobileViewport =
+        window.matchMedia && window.matchMedia('(max-width: 959px), (pointer: coarse)').matches;
+      if (isMobileViewport) {
+        document.body.classList.add('kb-open');
+      }
+
+      // Prevent large accidental focus jumps while ensuring the focused input remains visible
+      focusRestoreTimer = setTimeout(() => {
+        if (!isTextInput(document.activeElement)) return;
+        const rect = document.activeElement.getBoundingClientRect();
+        const vvHeight = window.visualViewport ? window.visualViewport.height : window.innerHeight;
+        if (rect.top < 72 || rect.bottom > vvHeight - 16) {
+          const desiredY = Math.max(0, window.scrollY + rect.top - Math.min(120, vvHeight * 0.25));
+          instantScrollTo(desiredY);
+        }
+      }, 120);
+    });
+
+    document.addEventListener('focusout', (e) => {
+      if (!isTextInput(e.target)) return;
+      clearTimeout(focusRestoreTimer);
+      clearTimeout(blurRestoreTimer);
+
+      blurRestoreTimer = setTimeout(() => {
+        if (isTextInput(document.activeElement)) return;
+        document.body.classList.remove('kb-open');
+
+        // Prevent iOS Safari from leaving the page shifted or blank at the bottom on keyboard close
+        const vv = window.visualViewport;
+        const maxY = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+        if (window.scrollY > maxY || window.scrollY < 0 || (vv && vv.offsetTop > 0)) {
+          instantScrollTo(Math.min(Math.max(0, window.scrollY), maxY));
+        } else if (preFocusScrollY !== null && Math.abs(window.scrollY - preFocusScrollY) > 160) {
+          instantScrollTo(preFocusScrollY);
+        }
+        preFocusScrollY = null;
+      }, 140);
+    });
+  }
+
   document.addEventListener('DOMContentLoaded', () => {
+    initKeyboardStability();
     initTheme();
     startIstClock();
     renderHappenings();
