@@ -1,7 +1,87 @@
 {
-  "updatedAt": "2026-12-18T09:16:00.861Z",
+  "updatedAt": "2026-12-18T17:29:55.932Z",
   "source": "GitHub Actions RSS Wire",
   "items": [
+    {
+      "title": "Yettinahole water reaches Tumakuru",
+      "source": "The New Indian Express",
+      "lang": "en",
+      "category": "Live News",
+      "publishedAt": "2026-12-16T03:11:01.000Z",
+      "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNVF9jRG00NVNqSUVpcXlmVWdBQ3EzQnU0YzRKc0g2V1FUYXpxcWE1STVleUh2LVlFZkMxdUxyZWQ5Z3dvQy1NYXRTcnhMSlZhTFYwNjVFZVIzMTBoY2J0ZnZ4cFZaUDlOQWRweXVVdTlHN2dkR3ZETEdlb2x1REpFeDQ2ajNtTkpOUEpFQmZqV2RsblRjb05ocTVJNzLSAaoBQVVfeXFMTmdTeDFZT19makY4X3YxYWtRSEZEbXRKM1VUTEs2c2poTE9ZX3Zyc1plRU1acmM3enh3dzltcnoxVkluWFJOQXA0WFFETjdSNEcwTHcxU09sRDhJbTZ1X1dnZHp6ZFVjSWQ2STVPeEkzanFHbUlsSTlTUUs0VTR4X0h3aGxnYjBsU19taUhjUHp5WThMUHJXU0VrTVZoc05CUnQyRW15eHlnNUE?oc=5"
+    },
+    {
+      "title": "Yettinahole Project Water reaches Tumakuru district",
+      "source": "The Hans India",
+      "lang": "en",
+      "category": "Live News",
+      "publishedAt": "2026-12-15T19:01:03.000Z",
+      "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPNS1BZERDQzFDdlI4T1huQ3FGNFI2VzYtWXdjQXVhU0RPUUtyRWUyY19DSGpGTGNmRFA1YlJfU2ctcGhQQzNVS2pWSnJQdmtsTVN0S3dobkNhSktoYXhVRUhPVU42dWY1djdkYjRJTEgycjZOb2djN2J0Nk9KWlB2R21EMThVLWZ0c2tGZWNjdjNFcnh4TTAwbm5PcFZtc0gxYjZGRzF1TnRMT1gzWWw40gG0AUFVX3lxTE8tR2p3NFZRdDdiZGstZ2dDTjVpcjFYOXRkNkFFNFg1YmhRZ0pxSThSaFQ2aDRsQ0d2Z1VBN1VIdlY4LVhHUlVBSC1hN2hBRndHMXJZWTJfRy03eThEeTcxdjgtTk9OZ3loY2locWt2bVFaTDJNOXcycHY1c0ZuZV9DcFpXRndkajFZNG1DRG02ZVRjNWNTMnlwdHNDTVQ3Um5YM2Rfcmhld09ycFh6RGlxcEhTZA?oc=5"
+    },
+    {
+      "title": "Yettinahole Water Reaches Tumakuru, Parameshwara Offers Bagina",
+      "source": "Deccan Chronicle",
+      "lang": "en",
+      "category": "Live News",
+      "publishedAt": "2026-12-15T17:30:45.000Z",
+      "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxQellmWkFmNk5yMHRsbVRqMUVJTlhGYVpGOUc4MmxpUVJXX25faVQxeVBPTG45RlhGQ09NTFhXdDNETWEyNDVlYmpUWU4xaGl6LUlKOXpVbE4xUjl4MU9yTElKQm14ZzlHSHMtaXBUeTh1WFZVQXoxNnRGSHBOT0FWQUZGV08yS1B4MXh2anp6YjZsYThtUVN1UkgzSk1nNnQwRkh0LUt2LW0tNHhjMDc0bEdCSF9rbTRSUU9lb3RMRC1BTnJQQ0HSAcsBQVVfeXFMTUFpSHkxYUNxTk5RVTVWTjRYc21NclFLQzFBbTlpY0J5Wjg2RE5uelZ1UUlES1pkZkFneVR1MndhNElFUEVxZV9sR1pFVFI2OUdubkxjbFNTeUFrVml5N0t1ZHJsQXFLb1hZN1JSRDkwTkEtU3htSk52Zk82MFhkaFdheEhmaEx6ZTV3YUx2WVpqRnFLbDNMZUhzaFAycXk4REt1bWtCdTREY21xbWgtdVJ5VVdCb3pPUnR4QkZta3pmT2xBNDNuYXlUOFU?oc=5"
+    },
+    {
+      "title": "Yettinahole water reaches Tumakuru, marks milestone in project implementation",
+      "source": "ANI News",
+      "lang": "en",
+      "category": "Live News",
+      "publishedAt": "2026-12-15T12:13:00.000Z",
+      "link": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxNY20wOHhkb3N1aXhESTlQWHo3Q1dyOTlYdkZ1MGljWDYzbUZJdlgtY0hoVU9SN3pKVm54RjlHU2pmQ1liWmtOcWFZS0xIelpJdmRCUGp5U3UxWTZDYlo2TDF6aWJsamttMWxxWHVSYUVhdEdrLWRiY3lhOXc5WGlsRUtIZURnaE9YeXRSY0R4Q1pDcFJYemlXLXgxV1BIb0czeHFuUmZzdEpLVnhUa3BqVEJ5blRiS1gzTzhRbFd0XzEtYWdNMV9hM3Q5ZjlpVkVLWFR6N3l1d2o?oc=5"
+    },
+    {
+      "title": "Fingerprint cracks highway theft case in Tumakuru",
+      "source": "The Siasat Daily",
+      "lang": "en",
+      "category": "Live News",
+      "publishedAt": "2026-12-14T13:03:56.000Z",
+      "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxPVXFvTHd1aVZXZmFuUW5XR1dtZFMyZTkyYkRyem10MlJBNTNzOXhKaVRNdkdKd0tZb2d3c2VLN1BTTjd2X2xDZmU3WlJqSmx4bVRlNEZDTVZxdl90eGJudFpPME9FZlBfaEZQTm5LZ2FVMXpUSzZDTlZsdlZnNkZOWXF0SWNKN0VM0gGOAUFVX3lxTE9uRm80SDZLLTV3Mk1sZ1NDa29yZ19IdVFIYUpMbHN6SURSbE5GcHdlSVV4ZTZfcnJydTBKQjN6OWZHc2pQMXR2WUZYVXRGc09DaGFPWkVWTHRVM3lpNnJxd3J2YjdLbmtBXzNWZUZfNnJEZVlFVVcyS3JVeFB0ZzB0MVZ0V0ZjQ0FlaVlrT1E?oc=5"
+    },
+    {
+      "title": "Four dental college students killed as car collides with a KSRTC bus in Tumakuru",
+      "source": "Deccan Herald",
+      "lang": "en",
+      "category": "Live News",
+      "publishedAt": "2026-12-12T07:45:34.000Z",
+      "link": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxQZmRqaXB1cTluS05Ibms1OVFuZlNhclN6Vm1TVEx4VDQ2YnFSYk5SUFFNNERWQy1kWTZkeUhuY0dfcTRsa0szMkNvc3lzQVN4d2l6LXlGeUZDNkRtNkUxZUkwLTgwWGlGZnUtZWtGOWgyUHVvWFpXTDV1ME5Cb3FobmJVYmRvdVhlX00xT1lLNy1vSFJ1UlFBMHBoTEZKVXc5OEF4UmpEZ29UTjhyT29IV1NJQ0o5WmFTUFhrc0JuTHhVbHM5cVFfU3FiQ0M3dU1CbVhlUDBvS0JoSlU?oc=5"
+    },
+    {
+      "title": "Four Medical Students Killed After Car Crashes Into Bus In Karnataka's Tumakuru",
+      "source": "ETV Bharat",
+      "lang": "en",
+      "category": "Live News",
+      "publishedAt": "2026-12-12T05:53:22.000Z",
+      "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxPQ2xkZU9LYjZtVDFiajI4cXl1R3BrZVVUMGdZdnMzcWFPTVEzcnlxMG5fc3RqVFlOaE5mc292OUVIZ21HZXpyQncyeUZ0ZzBfeXlOSGVBdlpIVC1BSEctWHQxdFA4RjFUM1Z1X3c1YnVadzBrcHloazNyR0RyUG1hLTBpTGowTVhVUTJnaE1DWXVhRzA4eGVPNERsRGxwUGgwX3dFdnFlODI0YVVQM3Utd0w3OWJ1Vy1iQUVnN0tzNmJMZ9IBxwFBVV95cUxPYmVNQ1pCMlJDU2ZxRW5UTVlVcUxUVzRCOGI0OTU5a01pTUI1Zk1jT0J3eW5CNmpnVkNQT2xMaEF4T1R3RVFSQnN3TEpKTGxmNC1mejhJSlpCYnRBTVVRT1VsVHRDUFZRZlM1d1J5NGU0SUxEcWdKZkNvWWZFaE1EblpNa2tOVXRVczQ3YjZKamVhRkhGaTQ0bVdyM1F4MmxjR29NVlFoMklXTFk2WktIUnVnWE4wZG81cHBqTFhSMTAxakdMN3FZ?oc=5"
+    },
+    {
+      "title": "Norican inaugurates new state-of-the-art manufacturing facility in Tumkur, Karnataka",
+      "source": "foundry-planet.com",
+      "lang": "en",
+      "category": "Live News",
+      "publishedAt": "2026-12-08T04:38:06.000Z",
+      "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOQkp4ME1rTG1aQXRDTHppSlNtTWJNMW81clVnNXZKTUNVb2ZmU0VfVmM0Z0dsM0dhYkJSNDhSeTNreWZ4YlRtTl8xbmk3WTFQOUtmYjl5OEtzcVNpaG1uaTFtRkUySEI2YWFQOFU4cDNIZXBYLUZjdDVXODZGalVhTEdFUmNHVGpyUF9qRjAwcV9RWmxxTUlqUFFzN3djSFBnTEhTZUQ4emxORjFNYl9WZFZPZkNSTXdU?oc=5"
+    },
+    {
+      "title": "Karnataka Cabinet gives in-principle nod for Bengaluru-Tumakuru metro project",
+      "source": "The Hindu",
+      "lang": "en",
+      "category": "Live News",
+      "publishedAt": "2026-12-03T08:00:00.000Z",
+      "link": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxQMUlqNlh2VmJidTNSZ3cyRWRmdmcyamU3TVNia2twZzZGd1lRcHIwTUEzem9TcUdPUGtvTDByaHEtcG55em85YkN6WjZlZ3N0S01XM2NCOW5Hd2hXZUZrWjltcmZMN21wZ19nc2pPekJnX0Q3WGdFNFFGUkRrZFJwakp1bk1UT3IwWFo2UmUtaXBjQ2dLOTMxODRHV0dmbkhiaGJGcjUyOWl5VW1EVFdGRnlYR0cwSldXNlhUWmhMUjNMRlVLc0stMDBUUGF4cmItaWJyVmJDektFVkc0aWo40gHmAUFVX3lxTE5QZXZ6VmJ0c0NCbXA3R2lkZHhtZTJibnVxNzJNWjhLcVk3aWw0T25OVERET1JRVXN2WDBkcjItaFI2eDRHdlBZV0t1eWhiY1dXWlR6MDZVb0E4eEdhdXM1aklEc1Y2VG5HYmRmYnJzb3JNUkR2V0c0d0tuRmR5YXBUUFNIUThDZTVVZHdScmozNW9sem5LZHlhUFNQVEJBeU5DNnJnNnFsazl0R2cxcGJGVlp3RERYWTJGekM0cmRnTXBmdzRFenV6VllPTzFSQzhfYndZVFU1YXhSV296SFVfUFZQMWdR?oc=5"
+    },
+    {
+      "title": "Simple One price in Tumkur - December 2026 on road price of One in Tumkur",
+      "source": "BikeWale",
+      "lang": "en",
+      "category": "Live News",
+      "publishedAt": "2026-09-21T17:57:55.000Z",
+      "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE1teTBfekxKYnFSeXNrLWVXamZSQXA2bk5JQ05QVzZDczJlMXhScUVacEJQZ0lacDdkRmVEMVNTVGd3U2FkSnlyMEVSUXYwTnFLSC1CbEFXd2UtMXF1QVU0TWdiM0NNUVZWYWc?oc=5"
+    },
     {
       "title": "Railway Station Name Change: अब बदला जाएगा इस रेलवे स्टेशन का नाम, राज्य सरकार ने दी प्रस्ताव को मंजूरी",
       "source": "ABP News",
